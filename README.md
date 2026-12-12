@@ -21,7 +21,7 @@ Sections: Hero → Résumé → Works → Contact. A fixed 3D monkey (`newmonkey
 
 ## Run locally
 
-`index.html` still points at claude.ai asset URLs for the model, so the monkey will not load until the `ASSETS` map is changed to the local files (see `HANDOFF.md` §11, task 1). After that:
+`index.html` loads the model from `assets/models/compressed/`, so serve the folder with any static server:
 
 ```
 cd abhigyan-portfolio
