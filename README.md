@@ -59,6 +59,7 @@ Opening `index.html` by double-clicking won't show the monkey, because browsers 
 abhigyan-portfolio/
 ├── index.html              The whole site: HTML, CSS and JavaScript
 ├── assets/
+│   ├── icons/              Browser tab and phone home screen icons
 │   ├── images/             Works photos and character reference images
 │   ├── models/
 │   │   ├── newmonkey.glb   Original 3D model (about 51 MB, not loaded by the site)
