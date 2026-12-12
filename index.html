@@ -125,6 +125,10 @@ p{margin:0;text-wrap:pretty}
 .w-yr{font:700 .66rem/1 var(--ui);letter-spacing:.14em;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.34);min-width:2.8rem;text-align:right}
 .w-row:focus-visible{outline:1px solid rgba(232,207,168,.6);outline-offset:4px;border-radius:2px}
 @media(hover:hover){.w-list:hover .w-row{opacity:.45}.w-list .w-row:hover,.w-list .w-row:focus-visible{opacity:1;border-color:rgba(255,255,255,.4)}.w-row:hover .w-name,.w-row:focus-visible .w-name{transform:translateX(7px)}.w-row:hover .w-meta{opacity:1}}
+.w-img i{background:none}.w-img::after{content:none}
+.w-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--bp,50% 32%);transition:object-position 1s var(--ease)}
+a.w-row{text-decoration:none}.w-list li+li>a.w-row{border-top:0}
+.w-cl span{color:#e8cfa8;margin-left:.6rem}
 .w-prog,.w-hint{display:none}
 .js-works .w-prog{display:block;position:absolute;left:50%;bottom:clamp(1.2rem,3.2vh,2rem);width:min(12rem,32vw);height:1px;translate:-50% 0;background:rgba(255,255,255,.18);z-index:3}
 .w-prog i{display:block;height:100%;background:#e8cfa8;transform-origin:left;transform:scaleX(0)}
@@ -193,12 +197,12 @@ main{position:relative;z-index:1}
     <article class="w-col">
       <span class="w-no">01</span>
       <h3 class="w-h">Creative work</h3>
-      <p class="w-sub"><span class="ph">Add clients, brands or formats</span></p>
-      <div class="w-prev" aria-hidden="true"><i></i></div>
+      <p class="w-sub w-cl">Clients <span>Azooz, Patisserie, Others</span></p>
+      <div class="w-prev w-img" aria-hidden="true"><i><img src="assets/images/cwplaceholderimage.png" alt="" width="1080" height="1921" decoding="async"></i></div>
       <!-- Swap a row's <div> for <a href="https://…" target="_blank" rel="noopener"> when you have a link. -->
       <ul class="w-list">
-        <li class="w-row" tabindex="0" data-bp="50% 14%" data-bs="210%"><span class="w-name ph">Video edit title</span><span class="w-meta">Video · add format</span><span class="w-yr">20XX</span></li>
-        <li class="w-row" tabindex="0" data-bp="50% 34%" data-bs="330%"><span class="w-name ph">Photo series title</span><span class="w-meta">Photo · add subject</span><span class="w-yr">20XX</span></li>
+        <li><a class="w-row" href="assets/videos/music.mp4" target="_blank" rel="noopener" data-bp="50% 32%" data-bs="100%"><span class="w-name">Music Video</span><span class="w-meta">mp4</span><span class="w-yr">2025</span></a></li>
+        <li><a class="w-row" href="assets/videos/promo.mp4" target="_blank" rel="noopener" data-bp="50% 66%" data-bs="100%"><span class="w-name">Store Promo</span><span class="w-meta">mp4</span><span class="w-yr">2025</span></a></li>
       </ul>
     </article>
     <article class="w-col">
