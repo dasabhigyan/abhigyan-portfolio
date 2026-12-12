@@ -2,6 +2,8 @@
 
 A one-page, scroll-driven 3D portfolio by **Abhigyan Das**, a college student who writes code and edits video and photos.
 
+**Live site: [techabhigyan.vercel.app](https://techabhigyan.vercel.app)**
+
 A 3D monkey stays with you down the page. Its eyes and head follow your cursor while the camera moves around it as you scroll.
 
 ![The first page of the portfolio: a 3D monkey in orange glasses behind the heading "About Abhigyan"](docs/preview.jpg)
@@ -94,7 +96,7 @@ For videos, use `.mp4` files with H.264 video, which plays in nearly every brows
 
 ## Put it online
 
-The site is static, so any static host works. On [Vercel](https://vercel.com):
+The live site is hosted on [Vercel](https://vercel.com). The site is static, so any static host works. To set up your own copy on Vercel:
 
 1. Choose **Add New… → Project** and import this repository.
 2. Set **Framework Preset** to **Other**. Leave the build and output settings as they are.
