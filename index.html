@@ -42,7 +42,8 @@ p{margin:0;text-wrap:pretty}
 .nav a{pointer-events:auto;text-decoration:none;font-size:.9rem;letter-spacing:.02em}
 .nav .mark{display:none}
 .nav .cta{padding:.5rem 1.05rem;border:1px solid rgba(246,243,230,.3);border-radius:99px;background:rgba(30,36,28,.38);color:#F1EEDF;font:700 .78rem/1 var(--ui);letter-spacing:.06em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .3s var(--ease),background .3s var(--ease)}
-.nav .cta:hover{border-color:#F6F3E6;background:rgba(30,36,28,.6)}
+.nav .gh{display:grid;place-items:center;flex:none;box-sizing:border-box;width:calc(1.78rem + 2px);height:calc(1.78rem + 2px);padding:0;margin-right:.6rem;background:rgba(30,36,28,.8)}.gh svg{width:1.15rem;height:1.15rem;display:block}
+.nav .cta:hover{border-color:#F6F3E6;background:rgba(30,36,28,.6)}.nav .gh:hover{background:#1e241c}
 
 /* hero: full-screen scene, character is the background */
 #bg{position:fixed;inset:0;z-index:-1;background:
@@ -164,6 +165,7 @@ main{position:relative;z-index:1}
 <div id="grain" aria-hidden="true"></div>
 <header class="nav">
   <a class="mark" href="#top" aria-label="Abhigyan, back to top">Abhigyan</a>
+  <a class="cta gh" href="https://github.com/dasabhigyan/abhigyan-portfolio" target="_blank" rel="noopener" aria-label="View code on GitHub" title="View code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
   <a class="cta" href="#contact">Contact</a>
 </header>
 
@@ -201,7 +203,7 @@ main{position:relative;z-index:1}
       <span class="w-no">01</span>
       <h3 class="w-h">Creative work</h3>
       <p class="w-sub w-cl">Clients <span>Azooz, Patisserie, Others</span></p>
-      <div class="w-prev w-img"><i aria-hidden="true" style="--bp:50% 32%"><img src="assets/images/cwplaceholderimage.png" alt="" width="1080" height="1921" decoding="async"></i></div>
+      <div class="w-prev w-img"><i aria-hidden="true" style="--bp:50% 32%"><img data-src="assets/images/cwplaceholderimage.png" alt="" width="1080" height="1921" decoding="async"></i></div>
       <!-- Swap a row's <div> for <a href="https://…" target="_blank" rel="noopener"> when you have a link. -->
       <ul class="w-list">
         <li><a class="w-row" data-play href="assets/videos/music.mp4" target="_blank" rel="noopener"><span class="w-name">Music Video</span><span class="w-meta">mp4</span><span class="w-yr">2025</span></a></li>
@@ -212,7 +214,7 @@ main{position:relative;z-index:1}
       <span class="w-no">02</span>
       <h3 class="w-h">Content creation</h3>
       <p class="w-sub">Check this out</p>
-      <div class="w-prev w-img" aria-hidden="true"><i style="--bp:50% 76%"><img src="assets/images/profile.jpg" alt="" width="3000" height="4000" decoding="async"></i></div>
+      <div class="w-prev w-img" aria-hidden="true"><i style="--bp:50% 76%"><img data-src="assets/images/profile.jpg" alt="" width="3000" height="4000" decoding="async"></i></div>
       <ul class="w-list">
         <li class="w-row" tabindex="0"><span class="w-name">abhiicapture</span><span class="w-meta">Instagram</span><span class="w-yr">2024</span></li>
         <li><a class="w-row" href="https://www.instagram.com/abhiicapture" target="_blank" rel="noopener"><span class="w-name">Instagram page</span><span class="w-meta">@abhiicapture</span><span class="w-yr">2024</span></a></li>
@@ -240,7 +242,7 @@ main{position:relative;z-index:1}
       <span><a href="mailto:abhigyandivu@gmail.com">abhigyandivu@gmail.com</a></span>
       <span><a href="https://github.com/dasabhigyan" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.instagram.com/abhiicapture" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/in/abhigyan-das-453031409/" target="_blank" rel="noopener">LinkedIn</a></span>
     </div>
-    <div class="foot"><span>© 2026 Abhigyan</span><a href="https://github.com/dasabhigyan/abhigyan-portfolio" target="_blank" rel="noopener">View code on GitHub</a><a href="#top">Back to top</a></div>
+    <div class="foot"><span>© 2026 Abhigyan</span><a href="#top">Back to top</a></div>
   </div><div class="c-anchor" data-anchor="contact" role="img" aria-label="The 3D ape"></div></div>
 </section>
 </main>
@@ -325,6 +327,9 @@ main{position:relative;z-index:1}
 })();
 </script>
 <script>
+// Works images wait until the first 3D model is showing (it calls __pics) or the section is about two screens away, so they don't slow the hero down
+window.__pics=function(){document.querySelectorAll(".w-img img[data-src]").forEach(function(i){i.src=i.dataset.src;i.removeAttribute("data-src")})};
+if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.length-1].isIntersecting){o.disconnect();__pics()}},{rootMargin:"0px 0px 200% 0px"}).observe(document.getElementById("work"));else __pics();
 // Creative work: a row plays its video inside the column's preview frame; click again (or let it end) to bring the image back
 (function(){
   var v=null,row=null,io=null;
@@ -369,7 +374,11 @@ main{position:relative;z-index:1}
   var UN={uCL:{value:new THREE.Vector3()},uCR:{value:new THREE.Vector3()},uRG:{value:new THREE.Matrix3()},uBl:{value:0}};
   function sm(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
   function b64buf(t){var bin=atob(t.trim()),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer}
-  fetch(ASSETS[LOD]).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(t){
+  // resolves once the page has not scrolled for half a second, so unpacking the big model never interrupts a scroll
+  function still(){return new Promise(function(ok){var y=scrollY,n=0,id=setInterval(function(){if(Math.abs(scrollY-y)<1)n++;else{n=0;y=scrollY}if(n>=5){clearInterval(id);ok()}},100)})}
+  var shown=null;
+  function load(lod,next){
+  fetch(ASSETS[lod]).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(t){return shown?still().then(function(){return t}):t}).then(function(t){
     var ld=new THREE.GLTFLoader();ld.setMeshoptDecoder(MeshoptDecoder);
     ld.parse(b64buf(t),"",function(g){
       var src=null;g.scene.traverse(function(o){if(o.isMesh&&!src)src=o});if(!src)return;
@@ -378,7 +387,7 @@ main{position:relative;z-index:1}
       geo.setAttribute("position",new THREE.BufferAttribute(pos,3));src.scale.set(1,1,1);src.position.set(0,0,0);
       var NA=geo.attributes.normal,nrm=new Float32Array(N*3),NI=NA.isInterleavedBufferAttribute,NAr=NI?NA.data.array:NA.array,ns=NI?NA.data.stride:3,no=NI?NA.offset:0,nq=NA.normalized?(NAr instanceof Int8Array?127:32767):1;
       for(var i=0;i<N;i++)for(var c=0;c<3;c++)nrm[i*3+c]=Math.max(-1,NAr[i*ns+no+c]/nq);geo.setAttribute("normal",new THREE.BufferAttribute(nrm,3));
-      var si=new Uint8Array(N*4),sw=new Uint8Array(N*4),fx=new Uint8Array(N*4),ed=ED[LOD];
+      var si=new Uint8Array(N*4),sw=new Uint8Array(N*4),fx=new Uint8Array(N*4),ed=ED[lod];
       for(var i=0;i<N;i++){var w=Math.round(sm(-.30,.25,pos[i*3+1])*255);si[i*4+1]=1;sw[i*4]=255-w;sw[i*4+1]=w}
       for(var j=0;j<ed.e.length;j++){var v=ed.e[j];fx[v*4]=ed.eid[j]===1?128:255;fx[v*4+1]=255}
       for(var j=0;j<ed.l.length;j++){var v=ed.l[j];if(fx[v*4+1])continue;fx[v*4]=ed.lid[j]===1?128:255;fx[v*4+2]=ed.lw[j]}
@@ -396,9 +405,14 @@ main{position:relative;z-index:1}
       var sk=window.__NOSKIN?new THREE.Mesh(geo,mat):new THREE.SkinnedMesh(geo,mat);sk.frustumCulled=false;
       spineBone=new THREE.Bone();headBone=new THREE.Bone();spineBone.position.set(.10,-.25,.07);headBone.position.set(0,.30,0);spineBone.add(headBone);
       ape.add(spineBone);ape.add(sk);ape.updateMatrixWorld(true);if(!window.__NOSKIN)sk.bind(new THREE.Skeleton([spineBone,headBone]));
-      FACE.ready=true;document.documentElement.classList.add("ready");
-    },function(e){console.error("newmonkey.glb parse failed",e)});
-  }).catch(function(e){console.error("newmonkey.glb load failed",e)});
+      if(shown){var om=shown.sk.material;ape.remove(shown.sk,shown.b);shown.sk.geometry.dispose();for(var key in om)if(om[key]&&om[key].isTexture)om[key].dispose();om.dispose();if(shown.sk.skeleton)shown.sk.skeleton.dispose()}
+      shown={sk:sk,b:spineBone,lod:lod};cv.dataset.lod=lod;
+      FACE.ready=true;document.documentElement.classList.add("ready");if(next)next();
+    },function(e){console.error("newmonkey.glb parse failed",e);if(next)next()});
+  }).catch(function(e){console.error("newmonkey.glb load failed",e);if(next)next()});
+  }
+  // desktop: show the light model first, then swap in the detailed one; phones only ever load the light one
+  if(LOD==="hi"&&!window.__LOD)load("lo",function(){__pics();load("hi")});else load(LOD,__pics);
   var G=window.__face={ey:0,ep:0,hy:0,hp:0,hr:0,bl:0},ptr={x:0,y:0,in:false},sac={y:0,p:0},nextSac=0,nextNod=6,nodT=-9,nextBlink=2.5,blinkT=-9,blinkN=1;
   function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
   function setGaze(yaw,pitch){var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);UN.uRG.value.set(cy,0,sy,sp*sy,cp,-sp*cy,-cp*sy,sp,cp*cy)}
