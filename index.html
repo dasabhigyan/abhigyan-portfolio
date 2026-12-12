@@ -151,6 +151,19 @@ main{position:relative;z-index:1}
 .c-anchor{aspect-ratio:5/4;width:100%;max-height:34svh;order:-1;border-radius:3px;outline:1px solid var(--bark);outline-offset:8px;background:var(--ape) center 40%/cover}
 @media(min-width:56rem){.contact__g{grid-template-columns:1.4fr 1fr;align-items:end;gap:4rem}.c-anchor{order:0;aspect-ratio:4/5;max-height:none;max-width:24rem;justify-self:end}}
 
+/* contact: click the ape and it speaks */
+.c-anchor{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.c-anchor:focus-visible{outline:2px solid #e8cfa8}
+.c-say{position:absolute;left:50%;bottom:calc(100% + .1rem);translate:-50% 0;width:max-content;max-width:92%;padding:.7rem 1.15rem .75rem;border-radius:1.3rem;background:#F1EEDF;color:#1f2321;font:700 clamp(1.35rem,2vw,1.6rem)/1.1 var(--hand);text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.35);pointer-events:none;transform-origin:56% calc(100% + .8rem);animation:say-in .45s cubic-bezier(.2,1.3,.4,1) both}
+.c-say::after{content:"";position:absolute;left:54%;top:calc(100% - 1px);border:solid transparent;border-width:1.15rem .3rem 0 1.05rem;border-top-color:#F1EEDF}
+.c-say b{font-weight:700;display:inline-block;white-space:pre;animation:say-word .28s ease-out both}
+.c-say.out{animation:say-out .25s ease-in both}
+@keyframes say-in{from{opacity:0;transform:scale(.4)}}
+@keyframes say-out{to{opacity:0;transform:scale(.7)}}
+@keyframes say-word{from{opacity:0;transform:translateY(.35em)}}
+@media(prefers-reduced-motion:reduce){.c-say,.c-say b,.c-say.out{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
 /* contact */
 .contact{padding-block:clamp(6rem,18vh,12rem) 3rem;border-top:1px solid var(--bark)}
 .contact h2{font-size:clamp(3rem,10vw,6rem)}
@@ -246,7 +259,7 @@ main{position:relative;z-index:1}
       <span><a href="https://github.com/dasabhigyan" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.instagram.com/abhiicapture" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/in/abhigyan-das-453031409/" target="_blank" rel="noopener">LinkedIn</a></span>
     </div>
     <div class="foot"><span>© 2026 Abhigyan</span><a href="#top">Back to top</a></div>
-  </div><div class="c-anchor" data-anchor="contact" role="img" aria-label="The 3D ape"></div></div>
+  </div><div class="c-anchor" data-anchor="contact" role="button" tabindex="0" aria-label="The 3D ape. Press to hear what it says"></div><span class="sr" id="c-live" aria-live="polite"></span></div>
 </section>
 </main>
 
@@ -333,6 +346,20 @@ main{position:relative;z-index:1}
 // Works images wait until the first 3D model is showing (it calls __pics) or the section is about two screens away, so they don't slow the hero down
 window.__pics=function(){document.querySelectorAll(".w-img img[data-src]").forEach(function(i){i.src=i.dataset.src;i.removeAttribute("data-src")})};
 if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.length-1].isIntersecting){o.disconnect();__pics()}},{rootMargin:"0px 0px 200% 0px"}).observe(document.getElementById("work"));else __pics();
+// Contact: click the ape (or press Enter / Space on it) and it says the line in a speech bubble
+(function(){
+  var a=document.querySelector(".c-anchor"),live=document.getElementById("c-live"),b=null,t1,t2,line="Let's make something!";
+  function hide(){if(!b)return;var o=b;b=null;o.classList.add("out");t2=setTimeout(function(){o.remove();live.textContent=""},250)}
+  function say(){
+    clearTimeout(t1);clearTimeout(t2);a.querySelectorAll(".c-say").forEach(function(n){n.remove()});
+    b=document.createElement("div");b.className="c-say";b.setAttribute("aria-hidden","true");
+    line.split(" ").forEach(function(w,i,l){var s=document.createElement("b");s.textContent=w+(i<l.length-1?" ":"");s.style.animationDelay=(.18+i*.2)+"s";b.appendChild(s)});
+    a.appendChild(b);live.textContent=line;if(window.__nod)__nod();
+    t1=setTimeout(hide,3600);
+  }
+  a.addEventListener("click",say);
+  a.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat)say()}});
+})();
 // Creative work: a row plays its video inside the column's preview frame; click again (or let it end) to bring the image back
 (function(){
   var v=null,row=null,io=null;
@@ -416,7 +443,8 @@ if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.len
   }
   // desktop: show the light model first, then swap in the detailed one; phones only ever load the light one
   if(LOD==="hi"&&!window.__LOD)load("lo",function(){__pics();load("hi")});else load(LOD,__pics);
-  var G=window.__face={ey:0,ep:0,hy:0,hp:0,hr:0,bl:0},ptr={x:0,y:0,in:false},sac={y:0,p:0},nextSac=0,nextNod=6,nodT=-9,nextBlink=2.5,blinkT=-9,blinkN=1;
+  var G=window.__face={ey:0,ep:0,hy:0,hp:0,hr:0,bl:0},ptr={x:0,y:0,in:false},sac={y:0,p:0},nextSac=0,nextNod=6,nodT=-9,nodA=.04,nextBlink=2.5,blinkT=-9,blinkN=1;
+  window.__nod=function(){var t=performance.now()/1000;nodA=.15;nodT=t;nextNod=t+9;nextBlink=t;setTimeout(function(){nodT=performance.now()/1000},950)}; // plays the existing nod + blink on demand
   function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
   function setGaze(yaw,pitch){var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);UN.uRG.value.set(cy,0,sy,sp*sy,cp,-sp*cy,-cp*sy,sp,cp*cy)}
   if(fine&&!reduce){
@@ -438,8 +466,8 @@ if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.len
       }
       if(t>nextSac){sac.y=(Math.random()-.5)*.07;sac.p=(Math.random()-.5)*.03;nextSac=t+1.2+Math.random()*3}
       ty+=sac.y*(live?.4:1);tp+=sac.p*(live?.4:1);
-      if(t>nextNod){nodT=t;nextNod=t+9+Math.random()*8}
-      var q=(t-nodT)/.9;if(q>0&&q<1)nod=Math.sin(q*Math.PI)*.04;
+      if(t>nextNod){nodT=t;nodA=.04;nextNod=t+9+Math.random()*8}
+      var q=(t-nodT)/.9;if(q>0&&q<1)nod=Math.sin(q*Math.PI)*nodA;
       if(t>nextBlink){blinkT=t;blinkN=Math.random()<.2?2:1;nextBlink=t+2.6+Math.random()*4.2}
       var bq=(t-blinkT)/.17;if(bq>0&&bq<1)bl=Math.sin(bq*Math.PI);else if(blinkN===2){bq=(t-blinkT-.26)/.17;if(bq>0&&bq<1)bl=Math.sin(bq*Math.PI)}
       hy*=gain;hp*=gain;hr*=gain;
