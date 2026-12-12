@@ -1,39 +1,113 @@
-# Abhigyan — 3D scroll portfolio
+# Abhigyan: 3D scroll portfolio
 
-A one-page, scroll-driven 3D personal portfolio (Code · Video · Photo) by Abhigyan Das.
-Single hand-written file: `index.html`. Vanilla Three.js r128, GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.18. No build step.
+A one-page, scroll-driven 3D portfolio by **Abhigyan Das**, a college student who writes code and edits video and photos.
 
-Sections: Hero → Résumé → Works → Contact. A fixed 3D monkey (`newmonkey.glb`) follows the cursor with its eyes and head while a real 3D camera moves with the scroll.
+A 3D monkey stays with you down the page. Its eyes and head follow your cursor while the camera moves around it as you scroll.
 
-## Folder
+![The first page of the portfolio: a 3D monkey in orange glasses behind the heading "About Abhigyan"](docs/preview.jpg)
 
-| Path | What it is |
+## What's on the page
+
+| Section | What it shows |
 |---|---|
-| `index.html` | The site (copy of published version 20). |
-| `HANDOFF.md` | Full project context. Read first. |
-| `CLAUDE.md` | Rules for Claude Code. |
-| `docs/development-notes.md` | Technical notes, testing method. |
-| `assets/models/newmonkey.glb` | Original character model (do not modify). |
-| `assets/models/compressed/` | `glb_hi.b64.txt` and `glb_lo.b64.txt`, the compressed runtime copies the page loads. |
-| `assets/videos/` | Reserved for `store-promotion.mp4` (not yet available). |
-| `assets/images/` | Ape reference images. |
-| `backups/` | Earlier versions of `index.html` (v13–v19). |
+| **Hero** | A short introduction in front of the 3D monkey. |
+| **Résumé** | Education, experience and projects. The camera moves into the face, around to the side and then behind the head as you scroll. |
+| **Works** | Three columns that slide sideways: Creative work, Content creation and Project. |
+| **Contact** | Email and social links, with the monkey in its own frame. |
 
-## Run locally
+## Features
 
-`index.html` loads the model from `assets/models/compressed/`, so serve the folder with any static server:
+- **Living 3D character:** the eyes and head follow the cursor. The monkey also blinks, nods and looks around by itself.
+- **Scroll-driven camera:** zoom, orbit and lighting are tied to the scroll position, in both directions.
+- **Videos inside the page:** click *Music Video* or *Store Promo* to play it in the image frame. Click again to stop. It pauses when you scroll away.
+- **Two-step loading:** a light version of the monkey appears first. On desktop, the detailed version replaces it once you stop scrolling.
+- **Works on phones:** the layout adapts, and phones only download the light model.
+- **Reduced motion:** the scroll animations are turned off for visitors who ask their device for less motion.
 
-```
+## Built with
+
+| Tool | Used for |
+|---|---|
+| HTML, CSS and JavaScript | The whole site, in one file with no framework |
+| [Three.js](https://threejs.org) r128 | 3D rendering |
+| [GSAP](https://gsap.com) 3.12.5 + ScrollTrigger | Scroll animations |
+| [Lenis](https://github.com/darkroomengineering/lenis) 1.1.18 | Smooth scrolling |
+| [meshoptimizer](https://github.com/zeux/meshoptimizer) decoder | Unpacking the compressed 3D model |
+| Google Fonts | Gaegu, Cormorant Garamond, Nunito, Instrument Serif and Geist |
+
+The libraries and fonts load from public CDNs, so there is nothing to install and no build step.
+
+## Run it on your computer
+
+You need [Git](https://git-scm.com) and [Python 3](https://www.python.org). Any other static file server also works.
+
+```bash
+git clone https://github.com/dasabhigyan/abhigyan-portfolio.git
 cd abhigyan-portfolio
-python -m http.server 8000     # or: npx serve .
+python -m http.server 8000
 ```
 
-Open http://localhost:8000. Do not open the file with `file://` (the model is fetched).
+Then open <http://localhost:8000>.
 
-## Continue with Claude Code
+Opening `index.html` by double-clicking won't show the monkey, because browsers block the page from loading the model file that way.
+
+## Project structure
 
 ```
-cd "E:\My 3d Portfolio\abhigyan-portfolio"
-claude
+abhigyan-portfolio/
+├── index.html              The whole site: HTML, CSS and JavaScript
+├── assets/
+│   ├── images/             Works photos and character reference images
+│   ├── models/
+│   │   ├── newmonkey.glb   Original 3D model (about 51 MB, not loaded by the site)
+│   │   └── compressed/     The light and detailed models the site loads
+│   └── videos/             Music video and store promo
+├── docs/                   Technical notes and the preview image
+├── backups/                Earlier versions of index.html
+├── CLAUDE.md               Project rules for the Claude Code assistant
+└── .vercelignore           Files that are not published to the website
 ```
-Then say: "Read HANDOFF.md and CLAUDE.md, then wait for my first task."
+
+## How it works
+
+1. **Loading:** `index.html` downloads the light model and shows it. The Works photos wait until then, or until you get close to that section, so they don't slow the first page down. Desktop browsers then fetch the detailed model.
+2. **Rigging:** the model file has no skeleton. The page adds two bones (spine and head) when it loads.
+3. **Eyes:** a small shader change rotates only the points that belong to the eyeballs and eyelids. The list of points is stored in `index.html` and matches these exact model files. If a model is compressed again, the list must be rebuilt.
+4. **Camera:** the Hero, Résumé and Works sections each have their own camera values. Only the section on screen controls the camera, so the sections can't override each other.
+
+More detail is in [docs/development-notes.md](docs/development-notes.md).
+
+## Change the content
+
+All the text is in `index.html`.
+
+| To change | Look for |
+|---|---|
+| Introduction | `class="hero"` |
+| Résumé entries | `class="r-item"` |
+| Works columns | `class="w-col"` |
+| Works photos | `data-src="assets/images/…"` |
+| Videos | `data-play` links to `assets/videos/…` |
+| Contact links | `class="contact__lines"` |
+
+For videos, use `.mp4` files with H.264 video, which plays in nearly every browser.
+
+## Put it online
+
+The site is static, so any static host works. On [Vercel](https://vercel.com):
+
+1. Choose **Add New… → Project** and import this repository.
+2. Set **Framework Preset** to **Other**. Leave the build and output settings as they are.
+3. Click **Deploy**.
+
+After that, every push to `main` updates the site.
+
+## Credits
+
+- Portfolio by **Abhigyan Das**
+- The scroll experience was inspired by [about.senbuzy.com](https://about.senbuzy.com) ([source](https://github.com/dayinji/sen-3d-resume)). None of its content, model or assets are used here.
+- Built with help from [Claude Code](https://claude.com/claude-code)
+
+## Contact
+
+[GitHub](https://github.com/dasabhigyan) · [Instagram](https://www.instagram.com/abhiicapture) · [LinkedIn](https://www.linkedin.com/in/abhigyan-das-453031409/)
