@@ -436,12 +436,20 @@ main{position:relative;z-index:1}
     setGaze(G.ey,G.ep);UN.uBl.value=bl*.5;
   }
   // loop
-  var A=[].slice.call(document.querySelectorAll("[data-anchor]")),cur=(function(){var r=document.querySelector(".hero").getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height}})(),hm=1,pl=0,bgEl=document.getElementById("bg"),grEl=document.getElementById("grade"),toEl=document.getElementById("tone"),vc={rot:.12,zoom:1,fy:0,px:0,py:0},CAM=window.__cam,cs={az:0,el:0,zoom:1,sx:0,sy:0},dk=0,pt={x:0,y:0},fadeEl=document.getElementById("fade"),Y3=new THREE.Vector3(0,1,0),X3=new THREE.Vector3(1,0,0),qA=new THREE.Quaternion(),qE=new THREE.Quaternion(),qC=new THREE.Quaternion(),PV=new THREE.Vector3(),CV=new THREE.Vector3(),RT=new THREE.Vector3(),UP=new THREE.Vector3(),dl0=dl.position.clone(),resEl=document.getElementById("resume"),wkEl=document.getElementById("work"),wkCol=wkEl.querySelector(".w-col"),last=performance.now();
+  var A=[].slice.call(document.querySelectorAll("[data-anchor]")),cur=(function(){var r=document.querySelector(".hero").getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height}})(),hm=1,pl=0,bgEl=document.getElementById("bg"),grEl=document.getElementById("grade"),toEl=document.getElementById("tone"),vc={rot:.12,zoom:1,fy:0,px:0,py:0},CAM=window.__cam,cs={az:0,el:0,zoom:1,sx:0,sy:0},dk=0,pt={x:0,y:0},fadeEl=document.getElementById("fade"),Y3=new THREE.Vector3(0,1,0),X3=new THREE.Vector3(1,0,0),qA=new THREE.Quaternion(),qE=new THREE.Quaternion(),qC=new THREE.Quaternion(),PV=new THREE.Vector3(),CV=new THREE.Vector3(),RT=new THREE.Vector3(),UP=new THREE.Vector3(),dl0=dl.position.clone(),resEl=document.getElementById("resume"),wkEl=document.getElementById("work"),wkCol=wkEl.querySelector(".w-col"),cEl=document.querySelector(".c-anchor"),up=false,ly=0,held=false,cT=0,last=performance.now();
   function loop(now){
     requestAnimationFrame(loop);
     var dt=Math.min((now-last)/1000,.05);last=now;
     var best=null,bf=.25;
     A.forEach(function(e){var r=e.getBoundingClientRect();if(!r.width)return;var f=(Math.min(r.bottom,H)-Math.max(r.top,0))/r.height;if(f>bf){bf=f;best={e:e,r:r}}});
+    // contact -> works (scrolling up): hold the contact view and let it grow and darken with the scroll, the reverse of the way down, until the columns cover it
+    var sy=window.scrollY,cr=cEl.getBoundingClientRect(),cq=0;if(Math.abs(sy-ly)>1){up=sy<ly;ly=sy}
+    held=!reduce&&(up||held)&&cr.top>0&&wkEl.getBoundingClientRect().bottom<H-2;
+    if(held){
+      if(up){cq=Math.min(1,Math.max(0,(.85-(H-cr.top)/cr.height)/.75));cq=cq*cq*(3-2*cq);cur.y+=(cr.top-cT)*(1-cq)}
+      best={e:cEl,r:{left:cr.left*(1-cq),top:cr.top*(1-cq),width:cr.width+(W-cr.width)*cq,height:cr.height+(H-cr.height)*cq}};
+    }
+    cT=cr.top;cEl.style.opacity=1-cq;
     var k=reduce?1:1-Math.pow(.0005,dt),kv=reduce?1:1-Math.pow(.02,dt);
     if(best){var r=best.r;if(best.e.dataset.anchor==="hero"||best.e.dataset.anchor==="resume"||best.e.dataset.anchor==="works")r={left:0,top:0,width:W,height:H};cur.x+=(r.left+r.width/2-cur.x)*k;cur.y+=(r.top+r.height/2-cur.y)*k;cur.w+=(r.width-cur.w)*k;cur.h+=(r.height-cur.h)*k}
     else{cur.w+=(0-cur.w)*k;cur.h+=(0-cur.h)*k}
@@ -476,7 +484,7 @@ main{position:relative;z-index:1}
     cam.position.copy(CV);cam.quaternion.copy(qC);cam.updateMatrixWorld(true);
     // key light follows the orbit so profile / back views are still modelled, not flat
     dl.position.set(dl0.x*Math.cos(cs.az*.7)+dl0.z*Math.sin(cs.az*.7),dl0.y,-dl0.x*Math.sin(cs.az*.7)+dl0.z*Math.cos(cs.az*.7));
-    dk+=((isH?CAM.dark:0)-dk)*k;fadeEl.style.opacity=dk.toFixed(3);
+    dk+=((isH?CAM.dark:cq)-dk)*k;fadeEl.style.opacity=dk.toFixed(3);
     face(dt,now/1000);
     R.setScissorTest(true);R.setScissor(cur.x-cur.w/2,H-(cur.y+cur.h/2),cur.w,cur.h);
     if(an==="works"&&wkCol.getBoundingClientRect().left<=2)return;
