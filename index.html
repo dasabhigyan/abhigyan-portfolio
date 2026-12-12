@@ -67,7 +67,7 @@ p{margin:0;text-wrap:pretty}
 @keyframes sc{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 @media(prefers-reduced-motion:reduce){.scroll i{animation:none}#gl{transition:none}}
 .portrait{display:none}
-@media(max-aspect-ratio:3/4){.hero__txt{top:58%}#grade{background:radial-gradient(ellipse 60% 13% at 50% 67%,rgba(18,24,14,.3),transparent 100%),radial-gradient(ellipse 64% 36% at 50% 92%,#181d19 0%,#181d19 72%,rgba(24,29,25,.5) 86%,rgba(24,29,25,0) 100%),radial-gradient(130% 100% at 50% 38%,transparent 55%,rgba(30,36,24,.38) 100%)}}
+@media(max-aspect-ratio:3/4){.hero__txt{top:calc(8svh + min(78.2svh,131.4vw) - 1.15rem);translate:-50% -100%}#grade{background:radial-gradient(ellipse 60% 13% at 50% 60%,rgba(18,24,14,.3),transparent 100%),radial-gradient(130% 100% at 50% 38%,transparent 55%,rgba(30,36,24,.38) 100%)}}
 
 /* resume */
 .resume{position:relative;min-height:100svh;padding:7rem 0 5rem}
