@@ -1,0 +1,9 @@
+* text=auto
+
+# Encoded models: store byte for byte, skip text diffs
+*.b64.txt -text -diff
+
+# Binary assets
+*.glb binary
+*.png binary
+*.mp4 binary

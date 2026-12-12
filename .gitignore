@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+.pnp.*
+
+# Build output and caches
+dist/
+build/
+.cache/
+.parcel-cache/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Operating system files
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Editors and local tool settings
+.idea/
+.vscode/
+*.code-workspace
+.claude/settings.local.json
+.claude/worktrees/
+
+# Local hosting state
+.vercel/
+.netlify/
+
+# Python (local static server)
+__pycache__/
+*.pyc
+.venv/
+
+# Blender autosaves
+*.blend[0-9]*
+
+# Private working notes (local paths and personal context)
+HANDOFF.md
