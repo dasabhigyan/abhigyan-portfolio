@@ -88,7 +88,7 @@ p{margin:0;text-wrap:pretty}
 .r-item a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.42);transition:border-color .3s var(--ease),color .3s}
 .r-item a:hover,.r-item a:focus-visible{color:#fff;border-color:#EDC38E}
 .res-pin .resume{height:100svh;min-height:0;padding:0;overflow:hidden}
-.res-pin .resume::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--scrim,0);background:linear-gradient(to left,rgba(22,28,18,.55) 0,rgba(22,28,18,.32) 30%,rgba(22,28,18,0) 52%)}
+.resume{--scrim-out:1}.res-pin .resume::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:calc(var(--scrim,0)*var(--scrim-out,1));background:linear-gradient(to left,rgba(22,28,18,.55) 0,rgba(22,28,18,.32) 30%,rgba(22,28,18,0) 52%)}
 @media(max-aspect-ratio:3/4){.res-pin .resume::before{background:linear-gradient(to top,rgba(22,28,18,.6) 0,rgba(22,28,18,.4) 40%,rgba(22,28,18,0) 62%)}}
 .res-pin .r-wrap{position:absolute;top:0;bottom:0;right:0;width:min(29rem,34vw)}
 .res-pin .r-label{position:absolute;top:6vh;left:0;right:0;margin:0;z-index:2;pointer-events:none}
@@ -280,43 +280,47 @@ main{position:relative;z-index:1}
     // resume: pinned scroll. The 3D camera (window.__cam) dollies into the face, orbits it, pulls back and swings behind the head.
     document.documentElement.classList.add("res-pin");
     var CAM=window.__cam,rl=document.querySelector(".r-list"),nar=function(){return innerWidth/innerHeight<.75},D=function(d,n){return function(){return nar()?n:d}};
+    // each section scrubs its own camera state; only the section being viewed drives the scene, so late scrubs can't overwrite it
+    var camH={az:0,el:0,zoom:1,sx:0,sy:0,dark:0},camR={az:0,el:0,zoom:D(.84,.9)(),sx:0,sy:.05,dark:0},camW={az:2.9,el:.06,zoom:D(.95,1)(),sx:0,sy:D(.03,0)(),dark:.65};
     // hero -> resume: gentle pull-back while the About text leaves
-    gsap.fromTo(CAM,{zoom:1,sy:0},{zoom:D(.84,.9),sy:.05,ease:"sine.inOut",immediateRender:false,scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.5}});
+    gsap.fromTo(camH,{zoom:1,sy:0},{zoom:D(.84,.9),sy:.05,ease:"sine.inOut",immediateRender:false,scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.5}});
     gsap.fromTo(".resume",{"--scrim":0},{"--scrim":1,ease:"none",immediateRender:false,scrollTrigger:{trigger:".resume",start:"top 80%",end:"top top",scrub:true}});
-    var rtl=gsap.timeline({defaults:{ease:"sine.inOut"},scrollTrigger:{trigger:".resume",start:"top top",end:"+=500%",pin:true,scrub:.6,invalidateOnRefresh:true}});
+    var rtl=gsap.timeline({defaults:{ease:"sine.inOut"},scrollTrigger:{trigger:".resume",start:"top top",end:"+=600%",pin:true,scrub:.6,invalidateOnRefresh:true}});
     rtl.fromTo(".r-label",{opacity:0,y:18},{opacity:1,y:0,duration:.5,ease:"power2.out",immediateRender:true},.15)
        .fromTo(rl,{y:function(){return innerHeight*(nar()?.5:.78)}},{y:function(){return -(rl.offsetHeight-innerHeight*(nar()?.2:.32))},duration:6,ease:"none",immediateRender:true},.3)
        // 1 dolly into the face (text on the right)
-       .fromTo(CAM,{zoom:D(.84,.9),sy:.05,sx:0,az:0,el:0},{zoom:D(1.9,1.12),sx:D(-.15,0),sy:D(.2,-.07),az:0,el:0,duration:1.3,immediateRender:false},.1)
+       .fromTo(camR,{zoom:D(.84,.9),sy:.05,sx:0,az:0,el:0},{zoom:D(1.9,1.12),sx:D(-.15,0),sy:D(.2,-.07),az:0,el:0,duration:1.3,immediateRender:false},.1)
        // 2 orbit round to the cheek / three-quarter profile
-       .to(CAM,{zoom:D(2.25,1.15),sx:D(-.09,0),sy:D(.17,-.07),az:.82,el:.04,duration:1.4},2.2)
+       .to(camR,{zoom:D(2.25,1.15),sx:D(-.09,0),sy:D(.17,-.07),az:.82,el:.04,duration:1.4},2.2)
        // 3 profile, dropping low so we look up under the chin
-       .to(CAM,{zoom:D(1.75,1.05),sx:D(-.04,0),sy:D(.1,-.06),az:1.25,el:.34,duration:1.4},4.2)
+       .to(camR,{zoom:D(1.75,1.05),sx:D(-.04,0),sy:D(.1,-.06),az:1.25,el:.34,duration:1.4},4.2)
        .to(".r-label",{opacity:0,duration:.4,ease:"power1.in"},6.0)
        // 4 pull back to the full figure, 5 swing round behind the head as the scene darkens
-       .to(CAM,{zoom:D(.9,.95),sx:0,sy:D(.03,0),az:0,el:0,duration:.9},5.9)
-       .to(CAM,{zoom:D(.95,1),az:2.9,el:.06,dark:.65,duration:1.1},6.9)
-       .to({}, {duration:.4},7.9);
+       .to(camR,{zoom:D(.9,.95),sx:0,sy:D(.03,0),az:0,el:0,duration:1.3},5.9)
+       .to(camR,{zoom:D(.95,1),az:2.9,el:.06,dark:.65,duration:2.6},7.2)
+       .to({}, {duration:.2},9.8);
 
 
-    rtl.to(".r-wrap",{opacity:0,duration:.5,ease:"power1.in"},7.45).to(".resume",{"--scrim":0,duration:.5,ease:"none"},7.45);
+    rtl.to(".r-wrap",{opacity:0,duration:.5,ease:"power1.in"},7.45).fromTo(".resume",{"--scrim-out":1},{"--scrim-out":0,duration:.5,ease:"none",immediateRender:false},7.45);
     // works: the 3D scene stays behind while the dark columns slide over it, then pan sideways
     document.documentElement.classList.add("js-works");
     var wk=document.getElementById("work"),wt=wk.querySelector(".w-track"),wd=function(){return Math.max(0,wt.scrollWidth-innerWidth)};
     var wtl=gsap.timeline({defaults:{ease:"none"},scrollTrigger:{trigger:wk,start:"top top",end:function(){return "+="+Math.round(wd()+innerHeight*.35)},pin:true,scrub:.6,invalidateOnRefresh:true}});
-    wtl.fromTo(CAM,{az:2.9,el:.06,zoom:D(.95,1),sx:0,sy:D(.03,0),dark:.65},{az:3.05,el:.02,zoom:D(1.1,1.04),sx:D(-.24,0),sy:D(.02,0),dark:.92,ease:"sine.inOut",duration:.5,immediateRender:false},.004)
+    wtl.fromTo(camW,{az:2.9,el:.06,zoom:D(.95,1),sx:0,sy:D(.03,0),dark:.65},{az:3.05,el:.02,zoom:D(1.1,1.04),sx:D(-.24,0),sy:D(.02,0),dark:.92,ease:"sine.inOut",duration:.5,immediateRender:false},.004)
        .fromTo(wt,{x:0},{x:function(){return -wd()},duration:1,immediateRender:true},0)
        .fromTo(".w-title",{opacity:0,y:10},{opacity:1,y:0,duration:.1,ease:"power2.out",immediateRender:true},.02)
        .fromTo(".w-prog i",{scaleX:0},{scaleX:1,duration:1,immediateRender:true},0)
        .to(".w-hint",{opacity:0,duration:.08},.92)
        .to({}, {duration:.12},1);
+    var pick=function(){var y=window.scrollY,c=y>=wtl.scrollTrigger.start?camW:y>=rtl.scrollTrigger.start?camR:camH;CAM.az=c.az;CAM.el=c.el;CAM.zoom=c.zoom;CAM.sx=c.sx;CAM.sy=c.sy;CAM.dark=c.dark};
+    gsap.ticker.add(pick);
 
     // reveals
     gsap.utils.toArray(".contact h2").forEach(function(el){
       gsap.from(el,{y:36,opacity:0,duration:1.1,ease:"expo.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}});
     });
 
-    return function(){document.documentElement.classList.remove("res-pin","js-works");if(lenis)lenis.destroy()};
+    return function(){gsap.ticker.remove(pick);CAM.az=CAM.el=CAM.sx=CAM.sy=CAM.dark=0;CAM.zoom=1;document.documentElement.classList.remove("res-pin","js-works");if(lenis)lenis.destroy()};
   });
 })();
 </script>
