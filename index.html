@@ -127,6 +127,8 @@ p{margin:0;text-wrap:pretty}
 @media(hover:hover){.w-list:hover .w-row{opacity:.45}.w-list .w-row:hover,.w-list .w-row:focus-visible{opacity:1;border-color:rgba(255,255,255,.4)}.w-row:hover .w-name,.w-row:focus-visible .w-name{transform:translateX(7px)}.w-row:hover .w-meta{opacity:1}}
 .w-img i{background:none}.w-img::after{content:none}
 .w-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--bp,50% 32%);transition:object-position 1s var(--ease)}
+.w-img svg{position:absolute;inset:0;margin:auto;height:52%}
+.w-sign{width:1.75em;height:1.56em;margin:-.5em 0 -.42em .6em;vertical-align:baseline}
 a.w-row{text-decoration:none}.w-list li+li>a.w-row{border-top:0}
 .w-cl span{color:#e8cfa8;margin-left:.6rem}
 .w-prog,.w-hint{display:none}
@@ -218,21 +220,12 @@ main{position:relative;z-index:1}
     </article>
     <article class="w-col">
       <span class="w-no">03</span>
-      <h3 class="w-h">Products</h3>
-      <p class="w-sub"><span class="ph">Add what you have built or shipped</span></p>
-      <div class="w-prev" aria-hidden="true"><i></i></div>
+      <h3 class="w-h">Project</h3>
+      <p class="w-sub" aria-hidden="true">&nbsp;</p>
+      <div class="w-prev w-img" aria-hidden="true"><i><svg viewBox="0 0 16 16"><path fill="#f3f2ea" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></i></div>
       <ul class="w-list">
-        <li class="w-row" tabindex="0" data-bp="50% 60%" data-bs="190%"><span class="w-name ph">Product name</span><span class="w-meta">Add one line</span><span class="w-yr">20XX</span></li>
-      </ul>
-    </article>
-    <article class="w-col">
-      <span class="w-no">04</span>
-      <h3 class="w-h">Side projects</h3>
-      <p class="w-sub"><span class="ph">Add tools or languages</span></p>
-      <div class="w-prev" aria-hidden="true"><i></i></div>
-      <ul class="w-list">
-        <li class="w-row" tabindex="0" data-bp="65% 20%" data-bs="300%"><span class="w-name ph">Project title one</span><span class="w-meta">Code · add stack</span><span class="w-yr">20XX</span></li>
-        <li class="w-row" tabindex="0" data-bp="40% 25%" data-bs="230%"><span class="w-name ph">Project title two</span><span class="w-meta">Code · add stack</span><span class="w-yr">20XX</span></li>
+        <li><a class="w-row" href="https://github.com/subhranilsahu/Planora" target="_blank" rel="noopener" data-bp="65% 20%" data-bs="300%"><span class="w-name">Planora</span><span class="w-meta">React · TypeScript · Supabase</span><span class="w-yr">20XX</span></a></li>
+        <li class="w-row" tabindex="0" data-bp="40% 25%" data-bs="230%"><span class="w-name">Man at progress<svg class="w-sign" viewBox="0 0 28 25" aria-hidden="true"><path d="M14 2 26.4 23.4H1.6Z" fill="#e8cfa8" stroke="#e8cfa8" stroke-width="2.4" stroke-linejoin="round"/><g fill="none" stroke="#1f2321" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 11.4 10.6 16 8.4 21.2M10.6 16l3 2.2v3M12.6 11.6l1.6 3.2 2.6.4M12 14.2l7 4.6"/></g><circle cx="13.6" cy="8.6" r="1.7" fill="#1f2321"/><path d="M17.2 21.9c.6-2.4 3.6-2.6 4.6 0Z" fill="#1f2321"/></svg></span><span class="w-meta"></span><span class="w-yr"></span></li>
       </ul>
     </article>
   </div>
