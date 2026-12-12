@@ -346,13 +346,13 @@ main{position:relative;z-index:1}
 // Works images wait until the first 3D model is showing (it calls __pics) or the section is about two screens away, so they don't slow the hero down
 window.__pics=function(){document.querySelectorAll(".w-img img[data-src]").forEach(function(i){i.src=i.dataset.src;i.removeAttribute("data-src")})};
 if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.length-1].isIntersecting){o.disconnect();__pics()}},{rootMargin:"0px 0px 200% 0px"}).observe(document.getElementById("work"));else __pics();
-// Contact: click the ape (or press Enter / Space on it) and it says the line in a speech bubble
+// Contact: click the ape (or press Enter / Space on it) and it says the next line in a speech bubble
 (function(){
-  var a=document.querySelector(".c-anchor"),live=document.getElementById("c-live"),b=null,t1,t2,line="Let's make something!";
+  var a=document.querySelector(".c-anchor"),live=document.getElementById("c-live"),b=null,t1,t2,n=0,lines=["Let's make something!","Hi! This is Abhigyan","How are you?","I am open to work","Mail me!"];
   function hide(){if(!b)return;var o=b;b=null;o.classList.add("out");t2=setTimeout(function(){o.remove();live.textContent=""},250)}
   function say(){
     clearTimeout(t1);clearTimeout(t2);a.querySelectorAll(".c-say").forEach(function(n){n.remove()});
-    b=document.createElement("div");b.className="c-say";b.setAttribute("aria-hidden","true");
+    var line=lines[n++%lines.length];b=document.createElement("div");b.className="c-say";b.setAttribute("aria-hidden","true");
     line.split(" ").forEach(function(w,i,l){var s=document.createElement("b");s.textContent=w+(i<l.length-1?" ":"");s.style.animationDelay=(.18+i*.2)+"s";b.appendChild(s)});
     a.appendChild(b);live.textContent=line;if(window.__nod)__nod();
     t1=setTimeout(hide,3600);
