@@ -156,6 +156,9 @@ main{position:relative;z-index:1}
 .c-say{position:absolute;left:50%;bottom:calc(100% + .1rem);translate:-50% 0;width:max-content;max-width:92%;padding:.7rem 1.15rem .75rem;border-radius:1.3rem;background:#F1EEDF;color:#1f2321;font:700 clamp(1.35rem,2vw,1.6rem)/1.1 var(--hand);text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.35);pointer-events:none;transform-origin:56% calc(100% + .8rem);animation:say-in .45s cubic-bezier(.2,1.3,.4,1) both}
 .c-say::after{content:"";position:absolute;left:54%;top:calc(100% - 1px);border:solid transparent;border-width:1.15rem .3rem 0 1.05rem;border-top-color:#F1EEDF}
 .c-say b{font-weight:700;display:inline-block;white-space:pre;animation:say-word .28s ease-out both}
+/* hero: sits on top of the head; --top is where the hair starts (matches the model size in the render loop) */
+.c-say--hero{--top:8svh;bottom:auto;top:max(var(--top) - .6rem,4.1rem);translate:-50% -100%}
+@media(max-aspect-ratio:3/4){.c-say--hero{--top:calc(8svh + min(97svh,163vw) - min(97svh,135.8vw))}}
 .c-say.out{animation:say-out .25s ease-in both}
 @keyframes say-in{from{opacity:0;transform:scale(.4)}}
 @keyframes say-out{to{opacity:0;transform:scale(.7)}}
@@ -349,16 +352,28 @@ if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.len
 // Contact: once the ape is in view it says these lines by itself, a new one every 3 seconds, and stops when it leaves the screen
 (function(){
   var a=document.querySelector(".c-anchor"),b=null,t1,t2,n=0,lines=["Let's make something!","Hi! This is Abhigyan","How are you?","I am open to work","Mail me!"];
-  function hide(){if(!b)return;var o=b;b=null;o.classList.add("out");setTimeout(function(){o.remove()},250)}
+  function bubble(text,box){
+    var s=document.createElement("div");s.className="c-say";s.setAttribute("aria-hidden","true");
+    text.split(" ").forEach(function(w,i,l){var e=document.createElement("b");e.textContent=w+(i<l.length-1?" ":"");e.style.animationDelay=(.15+i*.14)+"s";s.appendChild(e)});
+    box.appendChild(s);if(window.__nod)__nod();return s;
+  }
+  function fade(o){o.classList.add("out");setTimeout(function(){o.remove()},250)}
+  function hide(){if(b){fade(b);b=null}}
   function say(){
     t2=setTimeout(say,3000);if(document.hidden)return;
-    if(b)b.remove();b=document.createElement("div");b.className="c-say";b.setAttribute("aria-hidden","true");
-    lines[n++%lines.length].split(" ").forEach(function(w,i,l){var s=document.createElement("b");s.textContent=w+(i<l.length-1?" ":"");s.style.animationDelay=(.15+i*.14)+"s";b.appendChild(s)});
-    a.appendChild(b);if(window.__nod)__nod();
+    if(b)b.remove();b=bubble(lines[n++%lines.length],a);
     clearTimeout(t1);t1=setTimeout(hide,2650);
   }
   function stop(){clearTimeout(t1);clearTimeout(t2);t2=0;n=0;hide()}
   if(window.IntersectionObserver)new IntersectionObserver(function(e){if(e[e.length-1].intersectionRatio>=.6){if(!t2)t2=setTimeout(say,500)}else stop()},{threshold:[0,.6]}).observe(a);
+  // Hero: if the visitor has not scrolled 4 seconds after the ape appears, it says this once; scrolling cancels or hides it
+  var gl=document.getElementById("gl"),wait=0,tip=null,iv=setInterval(function(){
+    if(document.hidden||!gl.dataset.lod||++wait<16)return;
+    clearInterval(iv);tip=bubble("Scroll down, buddy!",document.querySelector(".hero"));tip.classList.add("c-say--hero");setTimeout(done,7000);
+  },250);
+  function done(){clearInterval(iv);removeEventListener("scroll",moved);if(tip){fade(tip);tip=null}}
+  function moved(){if(scrollY>8)done()}
+  addEventListener("scroll",moved,{passive:true});moved();
 })();
 // Creative work: a row plays its video inside the column's preview frame; click again (or let it end) to bring the image back
 (function(){
