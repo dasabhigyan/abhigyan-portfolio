@@ -442,9 +442,13 @@ if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.len
       if(!window.__NOEYE)mat.onBeforeCompile=function(sh){
         Object.assign(sh.uniforms,UN);
         sh.vertexShader=sh.vertexShader
-          .replace("#include <common>","#include <common>\nattribute vec4 fx;uniform vec3 uCL,uCR;uniform mat3 uRG;uniform float uBl;")
+          .replace("#include <common>","#include <common>\nattribute vec4 fx;uniform vec3 uCL,uCR;uniform mat3 uRG;uniform float uBl;varying vec3 vRest;")
           .replace("#include <beginnormal_vertex>","#include <beginnormal_vertex>\nif(fx.y>.5)objectNormal=uRG*objectNormal;")
-          .replace("#include <begin_vertex>","#include <begin_vertex>\nvec3 cE=fx.x<.75?uCL:uCR;\nif(fx.y>.5){transformed=cE+uRG*(transformed-cE);}else if(fx.z>0.){float a=uBl*fx.z;float cs=cos(a),sn=sin(a);vec3 q=transformed-cE;transformed=cE+vec3(q.x,q.y*cs-q.z*sn,q.y*sn+q.z*cs);}");
+          .replace("#include <begin_vertex>","#include <begin_vertex>\nvRest=position;vec3 cE=fx.x<.75?uCL:uCR;\nif(fx.y>.5){transformed=cE+uRG*(transformed-cE);}else if(fx.z>0.){float a=uBl*fx.z;float cs=cos(a),sn=sin(a);vec3 q=transformed-cE;transformed=cE+vec3(q.x,q.y*cs-q.z*sn,q.y*sn+q.z*cs);}");
+        // red tongue: recolours only the black inside of the mouth, in a rounded shape behind the teeth
+        sh.fragmentShader=sh.fragmentShader
+          .replace("#include <common>","#include <common>\nvarying vec3 vRest;")
+          .replace("#include <map_fragment>","#include <map_fragment>\n{float k=(1.-smoothstep(.015,.05,dot(diffuseColor.rgb,vec3(.333))))*step(.04,vRest.z)*step(vRest.z,.42)*step(-.08,vRest.y);vec2 q=vec2((vRest.x-.12)/.165,(vRest.y+.02)/.083);float r=length(q);k*=1.-smoothstep(.9,1.,r);vec3 c=vec3(.62,.026,.034)*(1.-.3*smoothstep(.6,1.,r))*(1.-.3*exp(-q.x*q.x*260.));diffuseColor.rgb=mix(diffuseColor.rgb,c,k);}");
       };
       mat.needsUpdate=true;
       var sk=window.__NOSKIN?new THREE.Mesh(geo,mat):new THREE.SkinnedMesh(geo,mat);sk.frustumCulled=false;
