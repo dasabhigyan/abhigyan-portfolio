@@ -71,7 +71,7 @@ p{margin:0;text-wrap:pretty}
 @keyframes sc{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 @media(prefers-reduced-motion:reduce){.scroll i{animation:none}#gl{transition:none}}
 .portrait{display:none}
-@media(max-aspect-ratio:3/4){.hero__txt{top:calc(8svh + min(97svh,163vw) - min(18.8svh,26.3vw) - 1.15rem);translate:-50% -100%;gap:.35rem}#grade{background:radial-gradient(ellipse 60% 13% at 50% 60%,rgba(18,24,14,.3),transparent 100%),radial-gradient(130% 100% at 50% 38%,transparent 55%,rgba(30,36,24,.38) 100%)}}
+@media(max-aspect-ratio:3/4){.hero__txt{top:auto;bottom:calc(100% - (8svh + min(97svh,163vw) - min(18.8svh,27.8vw) - 1.15rem));translate:-50% 0;gap:.35rem}#grade{background:radial-gradient(ellipse 60% 13% at 50% 60%,rgba(18,24,14,.3),transparent 100%),radial-gradient(130% 100% at 50% 38%,transparent 55%,rgba(30,36,24,.38) 100%)}}
 
 /* resume */
 .resume{position:relative;min-height:100svh;padding:7rem 0 5rem}
@@ -158,7 +158,7 @@ main{position:relative;z-index:1}
 .c-say b{font-weight:700;display:inline-block;white-space:pre;animation:say-word .28s ease-out both}
 /* hero: sits on top of the head; --top is where the hair starts (matches the model size in the render loop) */
 .c-say--hero{--top:8svh;bottom:auto;top:max(var(--top) - .6rem,4.1rem);translate:-50% -100%}
-@media(max-aspect-ratio:3/4){.c-say--hero{--top:calc(8svh + min(97svh,163vw) - min(97svh,135.8vw))}}
+@media(max-aspect-ratio:3/4){.c-say--hero{--top:calc(8svh + min(97svh,163vw) - min(97svh,143.6vw))}}
 .c-say.out{animation:say-out .25s ease-in both}
 @keyframes say-in{from{opacity:0;transform:scale(.4)}}
 @keyframes say-out{to{opacity:0;transform:scale(.7)}}
@@ -369,7 +369,7 @@ if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.len
   // Hero: if the visitor has not scrolled 4 seconds after the ape appears, it says this once; scrolling cancels or hides it
   var gl=document.getElementById("gl"),wait=0,tip=null,iv=setInterval(function(){
     if(document.hidden||!gl.dataset.lod||++wait<16)return;
-    clearInterval(iv);tip=bubble("Scroll down, buddy!",document.querySelector(".hero"));tip.classList.add("c-say--hero");setTimeout(done,7000);
+    clearInterval(iv);tip=bubble("Scroll to know me :)",document.querySelector(".hero"));tip.classList.add("c-say--hero");setTimeout(done,7000);
   },250);
   function done(){clearInterval(iv);removeEventListener("scroll",moved);if(tip){fade(tip);tip=null}}
   function moved(){if(scrollY>8)done()}
@@ -521,7 +521,7 @@ if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.len
     R.setScissorTest(false);R.clear();
     if(cur.w<2||cur.h<2)return;
     var sF=Math.min(cur.h*upp/1.9,cur.w*upp/1.6)*vc.zoom,yF=-(cur.y-H/2)*upp-vc.fy*sF;
-    var sW=Math.min(cur.h*.5,cur.w*.84),sN=W/H<.75?Math.min(cur.h*.5,cur.w*.7):sW,sH0=sN*upp,sH=sH0*vc.zoom,pX=(cur.x-W/2)*upp-.08*sH0,pY=-((cur.y-cur.h/2+.08*cur.h+1.94*(sW-sN))-H/2)*upp-.95*sH0;
+    var sW=Math.min(cur.h*.5,cur.w*.84),sN=W/H<.75?Math.min(cur.h*.5,cur.w*.74):sW,sH0=sN*upp,sH=sH0*vc.zoom,pX=(cur.x-W/2)*upp-.08*sH0,pY=-((cur.y-cur.h/2+.08*cur.h+1.94*(sW-sN))-H/2)*upp-.95*sH0;
     var xH=pX+.10*(sH0-sH)+vc.px*W*upp,yH=pY+.62*(sH0-sH)-vc.py*H*upp,xF=(cur.x-W/2)*upp-.08*sF;
     var s=sF+(sH-sF)*hm,py=yF+(yH-yF)*hm,px=xF+(xH-xF)*hm;
     ape.scale.setScalar(s);
