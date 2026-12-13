@@ -91,8 +91,11 @@ p{margin:0;text-wrap:pretty}
 .resume .ph{color:inherit;border-bottom:1px dashed rgba(255,255,255,.38)}
 .r-item a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.42);transition:border-color .3s var(--ease),color .3s}
 .r-item a:hover,.r-item a:focus-visible{color:#fff;border-color:#EDC38E}
-.res-pin .resume{height:100vh;min-height:0;padding:0;overflow:hidden}
-.resume{--scrim-out:1}.res-pin .resume::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:calc(var(--scrim,0)*var(--scrim-out,1));background:linear-gradient(to left,rgba(22,28,18,.55) 0,rgba(22,28,18,.32) 30%,rgba(22,28,18,0) 52%)}
+/* Résumé starts while the hero is still leaving: --lap is how much of the hero it overlaps (desktop, then tablet and phone) */
+.res-pin .resume{height:100vh;min-height:0;padding:0;overflow:hidden;--lap:.42;margin-top:calc(var(--lap)*-1*max(100svh,34rem))}
+@media(max-aspect-ratio:3/4){.res-pin .resume{--lap:.46}}
+@media(max-aspect-ratio:3/4) and (min-width:600px){.res-pin .resume{--lap:.45}}
+.resume{--scrim-out:1}.res-pin .resume::before{content:"";position:absolute;inset:0;-webkit-mask-image:linear-gradient(rgba(0,0,0,calc(var(--scrim,0)*5 - 4)),#000 45%);mask-image:linear-gradient(rgba(0,0,0,calc(var(--scrim,0)*5 - 4)),#000 45%);pointer-events:none;opacity:calc(var(--scrim,0)*var(--scrim-out,1));background:linear-gradient(to left,rgba(22,28,18,.55) 0,rgba(22,28,18,.32) 30%,rgba(22,28,18,0) 52%)}
 @media(max-aspect-ratio:3/4){.res-pin .resume::before{background:linear-gradient(to top,rgba(22,28,18,.6) 0,rgba(22,28,18,.4) 40%,rgba(22,28,18,0) 62%)}}
 .res-pin .r-wrap{position:absolute;top:0;bottom:0;right:0;width:min(29rem,34vw)}
 .res-pin .r-label{position:absolute;top:6vh;left:0;right:0;margin:0;z-index:2;pointer-events:none}
@@ -300,7 +303,7 @@ main{position:relative;z-index:1}
     gsap.from(".scroll > *",{opacity:0,duration:1.2,ease:"expo.out",stagger:.15,delay:1.1});
     gsap.from(".h-id",{opacity:0,duration:1.6,ease:"power2.out",delay:1.1});
     // hero: disappear while scrolling away
-    gsap.to(".hero__txt",{opacity:0,y:-60,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom 45%",scrub:true}});
+    gsap.to(".hero__txt",{opacity:0,y:-60,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom 58%",scrub:true}});
     gsap.to(".scroll",{opacity:0,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"12% top",scrub:true}});
 
     // resume: pinned scroll. The 3D camera (window.__cam) dollies into the face, orbits it, pulls back and swings behind the head.
@@ -309,11 +312,11 @@ main{position:relative;z-index:1}
     // each section scrubs its own camera state; only the section being viewed drives the scene, so late scrubs can't overwrite it
     var camH={az:0,el:0,zoom:1,sx:0,sy:0,dark:0},camR={az:0,el:0,zoom:D(.84,.9)(),sx:0,sy:.05,dark:0},camW={az:2.3,el:.06,zoom:D(.95,1)(),sx:0,sy:D(.03,0)(),dark:.65};
     // hero -> resume: gentle pull-back while the About text leaves
-    gsap.fromTo(camH,{zoom:1,sy:0},{zoom:D(.84,.9),sy:.05,ease:"sine.inOut",immediateRender:false,scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.5}});
-    gsap.fromTo(".resume",{"--scrim":0},{"--scrim":1,ease:"none",immediateRender:false,scrollTrigger:{trigger:".resume",start:"top 80%",end:"top top",scrub:true}});
+    gsap.fromTo(camH,{zoom:1,sy:0},{zoom:D(.84,.9),sy:.05,ease:"sine.inOut",immediateRender:false,scrollTrigger:{trigger:".hero",start:"top top",endTrigger:".resume",end:"top top",scrub:.5}});
+    gsap.fromTo(".resume",{"--scrim":0},{"--scrim":1,ease:"none",immediateRender:false,scrollTrigger:{trigger:".resume",start:"top 40%",end:"top top",scrub:true}});
     var rtl=gsap.timeline({defaults:{ease:"sine.inOut"},scrollTrigger:{trigger:".resume",start:"top top",end:"+=396%",pin:true,scrub:.6,invalidateOnRefresh:true}});
-    rtl.fromTo(".r-label",{opacity:0,y:18},{opacity:1,y:0,duration:.5,ease:"power2.out",immediateRender:true},.15)
-       .fromTo(rl,{y:function(){return innerHeight*(nar()?.5:.78)}},{y:function(){return -(rl.offsetHeight-innerHeight*(nar()?.2:.32))},duration:6,ease:"none",immediateRender:true},.3)
+    rtl.fromTo(".r-label",{opacity:0,y:18},{opacity:1,y:0,duration:.4,ease:"power2.out",immediateRender:true},0)
+       .fromTo(rl,{y:function(){return innerHeight*(nar()?innerWidth<600?.37:.38:.7)}},{y:function(){return -(rl.offsetHeight-innerHeight*(nar()?.2:.32))},duration:6.3,ease:"none",immediateRender:true},0)
        // 1 dolly into the face (text on the right)
        .fromTo(camR,{zoom:D(.84,.9),sy:.05,sx:0,az:0,el:0},{zoom:D(1.9,1.06),sx:D(-.15,0),sy:D(.2,-.14),az:0,el:0,duration:1.3,immediateRender:false},.1)
        // 2 orbit round to the cheek / three-quarter profile
