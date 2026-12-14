@@ -43,3 +43,11 @@ Hero redesign (frame, "+" corners, "Abhigyan Das" headline, extra lights) → `b
 - If the site moves to another domain, update the canonical, Open Graph and JSON-LD URLs in `index.html`, plus `robots.txt` and `sitemap.xml`.
 - Screens at exactly 3:4 (iPad portrait) use the phone layout in both CSS and JS.
 - After a phone is rotated, the canvas is measured again once the pinned sections have been laid out.
+
+## Model loading
+
+- `window.__3d` (above the library tags in `index.html`) runs a background worker. It starts the graphics card and turns the base64 `.glb` into plain arrays, so neither freezes the page. GLTFLoader is no longer used; meshopt is loaded inside the worker.
+- Browsers without worker support, or where the worker fails, run the same `unpack()` on the page.
+- `upload()` sends pictures (in strips of 1024 rows) and geometry to the graphics card in pieces and waits for each to finish.
+- The light and detailed models contain the same pictures. They are fingerprinted, and the detailed model reuses the ones already uploaded.
+- `unpack()` expects this file layout: one mesh, one material, three JPEG pictures, meshopt-compressed Int16 positions, Int8 normals, Uint16 UVs and Uint32 indices. A re-exported model needs the same layout, and new `ED` eye data.

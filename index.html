@@ -307,9 +307,90 @@ main{position:relative;z-index:1}
 </section>
 </main>
 
+<script>
+// 3D helper: a background worker wakes the graphics card and unpacks the model, so neither freezes the page.
+// Without worker support, the same unpack() runs here on the page instead.
+window.__3d=(function(){
+  var MO="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js",files={},jobs={},n=0,sig="",w=null,woke;
+  // base64 .glb -> plain arrays for the GPU. Must stay self-contained: its source is sent to the worker.
+  // eye data `ed` lists vertex numbers of this exact file; `sig` is the pictures' fingerprint (same pictures are not decoded twice)
+  function unpack(buf,ed,sig){
+    var t=new Uint8Array(buf),L=t.length,D=new Uint8Array(256),AB="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    for(var i=0;i<64;i++)D[AB.charCodeAt(i)]=i;
+    while(L&&t[L-1]<33)L--;
+    var pad=t[L-2]===61?2:t[L-1]===61?1:0,u=new Uint8Array(L/4*3-pad);
+    for(var i=0,o=0;i<L;i+=4){var q=D[t[i]]<<18|D[t[i+1]]<<12|D[t[i+2]]<<6|D[t[i+3]];u[o++]=q>>16;u[o++]=q>>8;u[o++]=q}
+    var jl=new DataView(u.buffer).getUint32(12,true),j=JSON.parse(new TextDecoder().decode(u.subarray(20,20+jl))),base=28+jl,M=MeshoptDecoder;
+    function sm(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+    function raw(v){return u.subarray(base+(v.byteOffset||0),base+(v.byteOffset||0)+v.byteLength)}
+    function view(acc){
+      var v=j.bufferViews[j.accessors[acc].bufferView],m=v.extensions.EXT_meshopt_compression,out=new Uint8Array(m.count*m.byteStride);
+      M.decodeGltfBuffer(out,m.count,m.byteStride,raw(m),m.mode,m.filter);return{b:out.buffer,st:m.byteStride};
+    }
+    return M.ready.then(function(){
+      var pr=j.meshes[0].primitives[0],at=pr.attributes,N=j.accessors[at.POSITION].count,nd=j.nodes.filter(function(x){return x.mesh===0})[0],k=nd.scale[0],tr=nd.translation;
+      var p=view(at.POSITION),A=new Int16Array(p.b),st=p.st/2,pos=new Float32Array(N*3),q=view(at.NORMAL),B=new Int8Array(q.b),ns=q.st,nrm=new Float32Array(N*3);
+      for(var i=0;i<N;i++)for(var c=0;c<3;c++){pos[i*3+c]=Math.max(-1,A[i*st+c]/32767)*k+tr[c];nrm[i*3+c]=Math.max(-1,B[i*ns+c]/127)}
+      var si=new Uint8Array(N*4),sw=new Uint8Array(N*4),fx=new Uint8Array(N*4);
+      for(var i=0;i<N;i++){var wt=Math.round(sm(-.30,.25,pos[i*3+1])*255);si[i*4+1]=1;sw[i*4]=255-wt;sw[i*4+1]=wt}
+      for(var i=0;i<ed.e.length;i++){var v=ed.e[i];fx[v*4]=ed.eid[i]===1?128:255;fx[v*4+1]=255}
+      for(var i=0;i<ed.l.length;i++){var v=ed.l[i];if(fx[v*4+1])continue;fx[v*4]=ed.lid[i]===1?128:255;fx[v*4+2]=ed.lw[i]}
+      var d={pos:pos,nrm:nrm,uv:new Uint16Array(view(at.TEXCOORD_0).b),idx:new Uint32Array(view(pr.indices).b),si:si,sw:sw,fx:fx,tex:null};
+      var m=j.materials[0],pb=m.pbrMetallicRoughness,h=2166136261;
+      var im=[pb.baseColorTexture,m.normalTexture,pb.metallicRoughnessTexture].map(function(x){return j.images[j.textures[x.index].source]}),by=im.map(function(x){return raw(j.bufferViews[x.bufferView])});
+      by.forEach(function(x){for(var i=0;i<x.length;i++)h=Math.imul(h^x[i],16777619)});
+      d.sig=h+":"+by.map(function(x){return x.length});
+      if(d.sig===sig)return d;
+      return Promise.all(by.map(function(x,i){
+        var bl=new Blob([x],{type:im[i].mimeType});
+        if(typeof createImageBitmap==="function")return createImageBitmap(bl,{premultiplyAlpha:"none",colorSpaceConversion:"none"}).catch(function(){return createImageBitmap(bl)});
+        return new Promise(function(ok,no){var g=new Image();g.onload=function(){ok(g)};g.onerror=no;g.src=URL.createObjectURL(bl)});
+      })).then(function(a){
+        d.tex=a;d.cut=[];if(typeof createImageBitmap!=="function")return d;
+        // the same pictures in strips of 1024 rows, so one frame never has to upload a whole 4096 x 4096 picture
+        return Promise.all(a.map(function(g){
+          var c=[];for(var y=0;y<g.height;y+=1024)c.push(createImageBitmap(g,0,y,g.width,Math.min(1024,g.height-y),{premultiplyAlpha:"none",colorSpaceConversion:"none"}));
+          return Promise.all(c);
+        })).then(function(c){d.cut=c;return d},function(){return d});
+      });
+    });
+  }
+  function worker(MO,unpack){
+    var g=null;
+    onmessage=function(e){
+      var a=e.data;
+      if(a.wake){try{g=new OffscreenCanvas(1,1).getContext("webgl2");g.getParameter(g.VERSION)}catch(x){}postMessage({awake:1});return}
+      Promise.resolve().then(function(){if(!self.MeshoptDecoder)importScripts(MO);return unpack(a.buf,a.ed,a.sig)}).then(function(d){
+        postMessage({id:a.id,d:d},[d.pos,d.nrm,d.uv,d.idx,d.si,d.sw,d.fx].map(function(x){return x.buffer}).concat(d.tex||[],[].concat.apply([],d.cut||[])));
+      }).catch(function(x){postMessage({id:a.id,err:String(x)})});
+    };
+  }
+  function drop(){w=null;for(var k in jobs){jobs[k][1](new Error("worker stopped"));delete jobs[k]}}
+  woke=new Promise(function(ok){
+    try{
+      w=new Worker(URL.createObjectURL(new Blob(["("+worker+")("+JSON.stringify(MO)+","+unpack+")"],{type:"text/javascript"})));
+      w.onmessage=function(e){var a=e.data,q=jobs[a.id];if(a.awake)return ok();if(!q)return;delete jobs[a.id];if(a.err)q[1](new Error(a.err));else q[0](a.d)};
+      w.onerror=function(){drop();ok()};
+      w.postMessage({wake:1});setTimeout(ok,2500);
+    }catch(e){w=null;ok()}
+  });
+  function file(u){return files[u]||(files[u]=fetch(u).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.arrayBuffer()}))}
+  function take(u){var f=file(u);delete files[u];return f}
+  function here(u,ed){
+    var lib=window.MeshoptDecoder?Promise.resolve():new Promise(function(ok,no){var s=document.createElement("script");s.src=MO;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+    return lib.then(function(){return take(u)}).then(function(b){return unpack(b,ed,sig)});
+  }
+  return{
+    woke:woke,file:file,
+    get:function(u,ed){
+      var r=!w?here(u,ed):take(u).then(function(b){return new Promise(function(ok,no){if(!w)return no();jobs[++n]=[ok,no];w.postMessage({id:n,buf:b,ed:ed,sig:sig},[b])})}).catch(function(){return here(u,ed)});
+      return r.then(function(d){sig=d.sig;return d});
+    },
+    done:function(){if(w){w.terminate();w=null}}
+  };
+})();
+</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -449,7 +530,9 @@ if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.len
 })();
 </script>
 <script type="module">
-(function(){
+__3d.file("assets/models/compressed/glb_lo.b64.txt").catch(function(){}); // downloads while the graphics card wakes up
+__3d.start=__3d.woke.then(function(){return new Promise(function(ok){setTimeout(ok,0)})}); // its own step, after the scroll setup
+__3d.start.then(function(){
   var cv=document.getElementById("gl");if(!window.THREE)return;
   var R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
   document.documentElement.classList.add("gl");
@@ -472,28 +555,59 @@ if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.len
   var ape=new THREE.Group();sc.add(ape);
   var FACE={ready:false},headBone,spineBone,eul=new THREE.Euler(0,0,0,"YXZ"),hv=new THREE.Vector3();
   var UN={uCL:{value:new THREE.Vector3()},uCR:{value:new THREE.Vector3()},uRG:{value:new THREE.Matrix3()},uBl:{value:0}};
-  function sm(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
-  function b64buf(t){var bin=atob(t.trim()),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer}
-  // resolves once the page has not scrolled for half a second, so unpacking the big model never interrupts a scroll
+  // resolves once the page has not scrolled for half a second, so swapping in the big model never interrupts a scroll
   function still(){return new Promise(function(ok){var y=scrollY,n=0,id=setInterval(function(){if(Math.abs(scrollY-y)<1)n++;else{n=0;y=scrollY}if(n>=5){clearInterval(id);ok()}},100)})}
   var shown=null;
+  function frame(){return new Promise(function(ok){requestAnimationFrame(function(){setTimeout(ok,0)});setTimeout(ok,150)})}
+  function buf(a,n,norm){return new THREE.BufferAttribute(a,n,norm)}
+  function material(im){
+    var T=im.map(function(x){var t=new THREE.CanvasTexture(x);t.flipY=false;t.format=THREE.RGBFormat;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t});
+    T[0].encoding=THREE.sRGBEncoding;
+    return new THREE.MeshStandardMaterial({map:T[0],normalMap:T[1],normalScale:new THREE.Vector2(1,-1),roughnessMap:T[2],metalnessMap:T[2],roughness:1,metalness:1,side:THREE.DoubleSide});
+  }
+  // hands the model to the graphics card one piece per frame, instead of everything in the frame that first shows it
+  // each piece waits until the card has finished the one before (at most a second)
+  function idle(){
+    var gl=R.getContext(),f=gl.fenceSync&&gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),n=0;gl.flush();
+    return f?new Promise(function(ok){(function look(){if(gl.getSyncParameter(f,gl.SYNC_STATUS)===gl.SIGNALED||++n>60){gl.deleteSync(f);ok()}else setTimeout(look,16)})()}):frame();
+  }
+  var pS=new THREE.Scene(),pM=new THREE.PointsMaterial({visible:false}),pD=buf(new Float32Array(3),3);
+  function upload(geo,T,cut){
+    var q=Promise.resolve();
+    T.forEach(function(t,n){
+      var c=cut&&cut[n],gl=R.getContext(),x;
+      if(!c||!gl.texStorage2D){q=q.then(frame).then(function(){R.initTexture(t)}).then(idle);return}
+      q=q.then(function(){
+        var p=R.properties.get(t),w=t.image.width;x=gl.createTexture();
+        R.state.bindTexture(gl.TEXTURE_2D,x);gl.texStorage2D(gl.TEXTURE_2D,Math.floor(Math.log2(w))+1,gl.RGBA8,w,t.image.height);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+        p.__webglTexture=x;p.__webglInit=true;p.__version=t.version;p.__maxMipLevel=Math.floor(Math.log2(w)); // three.js treats it as already uploaded
+      }).then(idle);
+      c.forEach(function(b,i){q=q.then(frame).then(function(){
+        R.state.bindTexture(gl.TEXTURE_2D,x);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+        gl.texSubImage2D(gl.TEXTURE_2D,0,0,i*1024,gl.RGBA,gl.UNSIGNED_BYTE,b);b.close();
+        if(i===c.length-1)gl.generateMipmap(gl.TEXTURE_2D);
+      }).then(idle)});
+    });
+    Object.keys(geo.attributes).forEach(function(k){q=q.then(frame).then(function(){
+      var g=new THREE.BufferGeometry(),o;g.setAttribute("position",pD);g.setAttribute("piece",geo.attributes[k]);
+      o=new THREE.Points(g,pM);o.frustumCulled=false;pS.add(o);R.render(pS,cam);pS.remove(o);
+    }).then(idle)});
+    return q.then(frame);
+  }
   function load(lod,next){
-  fetch(ASSETS[lod]).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(t){return shown?still().then(function(){return t}):t}).then(function(t){
-    var ld=new THREE.GLTFLoader();ld.setMeshoptDecoder(MeshoptDecoder);
-    ld.parse(b64buf(t),"",function(g){
-      var src=null;g.scene.traverse(function(o){if(o.isMesh&&!src)src=o});if(!src)return;
-      var geo=src.geometry,P=geo.attributes.position,N=P.count,k=src.scale.x,tr=src.position,pos=new Float32Array(N*3),Q=P.normalized?(P.array instanceof Int16Array?32767:65535):1,PI=P.isInterleavedBufferAttribute,A=PI?P.data.array:P.array,st=PI?P.data.stride:3,of=PI?P.offset:0;
-      for(var i=0;i<N;i++){var o=i*st+of;pos[i*3]=Math.max(-1,A[o]/Q)*k+tr.x;pos[i*3+1]=Math.max(-1,A[o+1]/Q)*k+tr.y;pos[i*3+2]=Math.max(-1,A[o+2]/Q)*k+tr.z}
-      geo.setAttribute("position",new THREE.BufferAttribute(pos,3));src.scale.set(1,1,1);src.position.set(0,0,0);
-      var NA=geo.attributes.normal,nrm=new Float32Array(N*3),NI=NA.isInterleavedBufferAttribute,NAr=NI?NA.data.array:NA.array,ns=NI?NA.data.stride:3,no=NI?NA.offset:0,nq=NA.normalized?(NAr instanceof Int8Array?127:32767):1;
-      for(var i=0;i<N;i++)for(var c=0;c<3;c++)nrm[i*3+c]=Math.max(-1,NAr[i*ns+no+c]/nq);geo.setAttribute("normal",new THREE.BufferAttribute(nrm,3));
-      var si=new Uint8Array(N*4),sw=new Uint8Array(N*4),fx=new Uint8Array(N*4),ed=ED[lod];
-      for(var i=0;i<N;i++){var w=Math.round(sm(-.30,.25,pos[i*3+1])*255);si[i*4+1]=1;sw[i*4]=255-w;sw[i*4+1]=w}
-      for(var j=0;j<ed.e.length;j++){var v=ed.e[j];fx[v*4]=ed.eid[j]===1?128:255;fx[v*4+1]=255}
-      for(var j=0;j<ed.l.length;j++){var v=ed.l[j];if(fx[v*4+1])continue;fx[v*4]=ed.lid[j]===1?128:255;fx[v*4+2]=ed.lw[j]}
-      geo.setAttribute("skinIndex",new THREE.BufferAttribute(si,4));geo.setAttribute("skinWeight",new THREE.BufferAttribute(sw,4,true));geo.setAttribute("fx",new THREE.BufferAttribute(fx,4,true));
+    var ed=ED[lod],geo,mat;
+    __3d.get(ASSETS[lod],ed).then(function(d){return shown?still().then(function(){return d}):d}).then(function(d){
+      geo=new THREE.BufferGeometry();geo.setIndex(buf(d.idx,1));
+      geo.setAttribute("position",buf(d.pos,3));geo.setAttribute("normal",buf(d.nrm,3));geo.setAttribute("uv",buf(d.uv,2,true));
+      geo.setAttribute("skinIndex",buf(d.si,4));geo.setAttribute("skinWeight",buf(d.sw,4,true));geo.setAttribute("fx",buf(d.fx,4,true));
+      mat=d.tex?material(d.tex):shown.sk.material; // the detailed model has the same pictures, so it reuses them
+      return upload(geo,d.tex?[mat.map,mat.normalMap,mat.roughnessMap]:[],d.cut);
+    }).then(function(){
       UN.uCL.value.fromArray(ed.c[0]);UN.uCR.value.fromArray(ed.c[1]);
-      var mat=src.material;mat.skinning=!window.__NOSKIN;
+      mat.skinning=!window.__NOSKIN;
       if(!window.__NOEYE)mat.onBeforeCompile=function(sh){
         Object.assign(sh.uniforms,UN);
         sh.vertexShader=sh.vertexShader
@@ -505,18 +619,17 @@ if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.len
           .replace("#include <common>","#include <common>\nvarying vec3 vRest;")
           .replace("#include <map_fragment>","#include <map_fragment>\n{float k=(1.-smoothstep(.015,.05,dot(diffuseColor.rgb,vec3(.333))))*step(.04,vRest.z)*step(vRest.z,.42)*step(-.08,vRest.y);vec2 q=vec2((vRest.x-.12)/.165,(vRest.y+.02)/.083);float r=length(q);k*=1.-smoothstep(.9,1.,r);vec3 c=vec3(.62,.026,.034)*(1.-.3*smoothstep(.6,1.,r))*(1.-.3*exp(-q.x*q.x*260.));diffuseColor.rgb=mix(diffuseColor.rgb,c,k);}");
       };
-      mat.needsUpdate=true;
+      if(!shown||shown.sk.material!==mat)mat.needsUpdate=true;
       var sk=window.__NOSKIN?new THREE.Mesh(geo,mat):new THREE.SkinnedMesh(geo,mat);sk.frustumCulled=false;
       spineBone=new THREE.Bone();headBone=new THREE.Bone();spineBone.position.set(.10,-.25,.07);headBone.position.set(0,.30,0);spineBone.add(headBone);
       ape.add(spineBone);ape.add(sk);ape.updateMatrixWorld(true);if(!window.__NOSKIN)sk.bind(new THREE.Skeleton([spineBone,headBone]));
-      if(shown){var om=shown.sk.material;ape.remove(shown.sk,shown.b);shown.sk.geometry.dispose();for(var key in om)if(om[key]&&om[key].isTexture)om[key].dispose();om.dispose();if(shown.sk.skeleton)shown.sk.skeleton.dispose()}
+      if(shown){var om=shown.sk.material;ape.remove(shown.sk,shown.b);shown.sk.geometry.dispose();if(om!==mat){for(var key in om)if(om[key]&&om[key].isTexture)om[key].dispose();om.dispose()}if(shown.sk.skeleton)shown.sk.skeleton.dispose()}
       shown={sk:sk,b:spineBone,lod:lod};cv.dataset.lod=lod;
-      FACE.ready=true;document.documentElement.classList.add("ready");if(next)next();
-    },function(e){console.error("newmonkey.glb parse failed",e);if(next)next()});
-  }).catch(function(e){console.error("newmonkey.glb load failed",e);if(next)next()});
+      FACE.ready=true;document.documentElement.classList.add("ready");if(next)next();else __3d.done();
+    }).catch(function(e){console.error("newmonkey.glb load failed",e);if(next)next()});
   }
   // desktop: show the light model first, then swap in the detailed one; phones only ever load the light one
-  if(LOD==="hi"&&!window.__LOD)load("lo",function(){__pics();load("hi")});else load(LOD,__pics);
+  if(LOD==="hi"&&!window.__LOD)load("lo",function(){__pics();load("hi")});else load(LOD,function(){__pics();__3d.done()});
   var G=window.__face={ey:0,ep:0,hy:0,hp:0,hr:0,bl:0},ptr={x:0,y:0,in:false},sac={y:0,p:0},nextSac=0,nextNod=6,nodT=-9,nodA=.04,nextBlink=2.5,blinkT=-9,blinkN=1;
   window.__nod=function(){var t=performance.now()/1000;nodA=.15;nodT=t;nextNod=t+9;nextBlink=t}; // plays the existing nod + blink on demand
   function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
@@ -610,8 +723,8 @@ if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.len
     R.render(sc,cam);
   }
   requestAnimationFrame(loop);
-})();
+});
 </script>
-<script type="module">if(!document.documentElement.classList.contains("gl"))document.documentElement.classList.add("no-gl")</script>
+<script type="module">__3d.start.then(function(){if(!document.documentElement.classList.contains("gl"))document.documentElement.classList.add("no-gl")})</script>
 </body>
 </html>
