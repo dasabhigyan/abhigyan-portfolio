@@ -32,3 +32,14 @@ See `HANDOFF.md` §3. Debug hooks: `window.__cam`, `window.__face`, `window.__LO
 
 ## Reverted ideas
 Hero redesign (frame, "+" corners, "Abhigyan Das" headline, extra lights) → `backups/index.v14-hero.html`. Not to be reapplied unless requested.
+
+## Loading, sharing and accessibility
+
+- Fonts: the Latin `@font-face` rules from Google Fonts are written into the page, so no font stylesheet blocks the first paint. To add a weight or family, copy its `/* latin */` rule from the Google Fonts CSS.
+- Libraries use `defer` and the inline scripts are `type="module"`, so they run in order after the page is parsed.
+- Works photos: the page uses `creative-work.webp` and `content-creation.webp`, made from `cwplaceholderimage.png` and `profile.jpg` (the originals stay in the repo but are not deployed).
+- `ape-fallback.webp` is only downloaded when WebGL is unavailable (`html.no-gl`).
+- `vercel.json` sets caching. Models are cached for 30 days: if a model file changes, give it a new file name.
+- If the site moves to another domain, update the canonical, Open Graph and JSON-LD URLs in `index.html`, plus `robots.txt` and `sitemap.xml`.
+- Screens at exactly 3:4 (iPad portrait) use the phone layout in both CSS and JS.
+- After a phone is rotated, the canvas is measured again once the pinned sections have been laid out.
