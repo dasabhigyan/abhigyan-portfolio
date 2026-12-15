@@ -127,3 +127,14 @@ Hero redesign (frame, "+" corners, "Abhigyan Das" headline, extra lights) → `b
 - **404.html** is made by `tools/build-projects.mjs`; the local preview serves it too.
 - **Known limit:** the videos are 640x360 and 720x406, so their posters look soft when shown large.
 - **Rollback:** restore `index.html`, `tools`, `work`, `docs` and `assets/css` from `backups/v44-pre-polish/`, then remove `404.html`.
+
+## Mobile responsiveness (approved)
+- `index.html`: one block at the end of the styles, "phones, tablets and touch screens". Desktop rules are untouched (checked element by element at 1280, 1440, 1920 and 2560).
+- Phones on their side (`max-height:29rem`): hero, resume, Works and Contact are composed for the low height.
+- `--pad` includes the side safe areas (notch) everywhere; the hero is pulled back under a top notch so it lines up with the 3D scene.
+- `pointer:coarse`: tap areas are at least 44px and links answer a press.
+- Larger browser text wraps or stops at the screen edge (checked at 125, 150 and 200%).
+- `assets/js/inquiry.js` `fit()`: the drawer follows `visualViewport`, so the phone's keyboard does not cover the field or the buttons.
+- Navigation script: turning a touch device returns to the same place in the same section, also when a dialog was open.
+- Case studies: screenshots share one height on phones.
+- Rollback: copy `backups/v46-pre-mobile/` back over the project, then run `node tools/build-projects.mjs`.

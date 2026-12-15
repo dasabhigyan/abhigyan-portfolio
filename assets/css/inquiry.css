@@ -3,10 +3,10 @@ html.iq-open{overflow:hidden}html.iq-open.iq-bar-w{scrollbar-gutter:stable}.iq [
 .iq{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--bone);overflow:hidden;overscroll-behavior:contain}
 .iq::backdrop{background:rgba(20,24,21,.58);animation:iq-in .4s both}.iq.out::backdrop{opacity:0;transition:opacity .28s}@keyframes iq-in{from{opacity:0}}
 /* from the left, so the ape stays in view beside it */
-.iq-in{position:relative;display:flex;flex-direction:column;width:min(36rem,100%);height:100dvh;background:#1f2321;border-right:1px solid rgba(255,255,255,.14);font-family:var(--ui)}
+.iq-in{position:relative;display:flex;flex-direction:column;width:min(36rem,100%);height:var(--vh,100dvh);translate:0 var(--vy,0px);background:#1f2321;border-right:1px solid rgba(255,255,255,.14);font-family:var(--ui)}
 .iq-in::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background-image:var(--grain);opacity:.9;mix-blend-mode:overlay}
 .iq form{display:flex;flex-direction:column;flex:1;min-height:0}
-.iq :is(.iq-top,.iq-body,.iq-foot){padding-inline:clamp(1.4rem,5vw,3rem)}
+.iq :is(.iq-top,.iq-body,.iq-foot){padding-inline:max(clamp(1.4rem,5vw,3rem),env(safe-area-inset-left,0px) + .5rem) clamp(1.4rem,5vw,3rem)}
 .iq-top{position:relative;display:flex;align-items:center;justify-content:space-between;padding-block:calc(1.1rem + env(safe-area-inset-top,0px)) .9rem}
 .iq-n{margin:0;font:700 .8rem/1 var(--ui);letter-spacing:.14em;color:rgba(255,255,255,.62);font-variant-numeric:tabular-nums}.iq-n b{color:#f1efe6}
 .iq-x{display:grid;place-items:center;width:2.75rem;height:2.75rem;margin-right:-.8rem;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}.iq-x svg{width:1.5rem;fill:none;stroke:#f1efe6;stroke-width:1.5;stroke-linecap:round;transition:transform .35s var(--ease)}
@@ -51,5 +51,10 @@ html.iq-open{overflow:hidden}html.iq-open.iq-bar-w{scrollbar-gutter:stable}.iq [
 .iq-ask h3{margin:0;font:800 1.2rem/1.3 var(--ui);color:#f3f2ea}.iq-ask p{margin:.25rem 0 1.1rem;font:600 .95rem/1.5 var(--ui);color:rgba(255,255,255,.78)}.iq-ask .btn+.btn{margin-left:.7rem}
 @media(hover:hover){.iq-o:hover{color:#fff}.iq-x:hover svg{transform:rotate(90deg)}.iq-f :is(input,textarea,select):hover{border-color:rgba(255,255,255,.6)}}
 @media(max-width:699.98px){.iq-in{width:100%;border:0}.iq-o{min-height:3.4rem}.iq-sum div{grid-template-columns:6.2rem 1fr auto}}
+/* the phone's keyboard is open (--vh is the height left above it): less padding, and on very low screens everything scrolls together */
+.iq-kb .iq-top{padding-block:calc(.35rem + env(safe-area-inset-top,0px)) .3rem}.iq-kb .iq-foot{padding-block:.5rem}.iq-kb .iq-body{padding-block:1rem}
+.iq-low .iq-in{overflow:hidden auto}.iq-low form,.iq-low .iq-body{flex:none;overflow:visible}.iq-low .iq-in::after{content:none}.iq-low form{position:relative;min-height:100%}.iq-low form::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background-image:var(--grain);opacity:.9;mix-blend-mode:overlay}
+@media(pointer:coarse){.iq-f :is(input,select){min-height:3rem}.iq-sum button::after{inset:-.65rem -.8rem}.iq-o:active{color:#fff}}
+@media(max-height:29rem){.iq-f textarea{min-height:5rem}.iq-top{padding-block:.5rem .4rem}.iq-body{padding-block:1.1rem 1.2rem}.iq-foot{padding-block:.55rem calc(.55rem + env(safe-area-inset-bottom,0px)/2)}}
 @media(max-width:359.98px){.iq-two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.iq *,.iq::backdrop{transition:none!important;animation:none!important}.iq.busy [type=submit] i{display:none}}

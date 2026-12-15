@@ -64,12 +64,24 @@ function build() {
   });
   d.addEventListener('cancel', (e) => { if (e.target === d) { e.preventDefault(); leave(); } });
   d.addEventListener('mousedown', (e) => { if (e.target === d) { e.preventDefault(); leave(); } });
-  d.addEventListener('close', () => { document.documentElement.classList.remove('iq-open', 'iq-bar-w'); removeEventListener('beforeunload', warn); if (sent) reset(); opener.focus({ preventScroll: true }); });
+  d.addEventListener('close', () => { document.documentElement.classList.remove('iq-open', 'iq-bar-w'); d.classList.remove('iq-kb', 'iq-low'); d.style.removeProperty('--vh'); d.style.removeProperty('--vy'); removeEventListener('beforeunload', warn); if (sent) reset(); opener.focus({ preventScroll: true }); });
 }
 
 const warn = (e) => { if (dirty()) e.preventDefault(); };
 function reset() { form.reset(); sent = false; at = 0; Object.keys(STEP_OF).forEach((k) => mark(k, '')); fail(''); go(0, true); start = typed(); }
 
+// ----- the phone's keyboard covers the page without resizing it: fit the drawer to what is left, and keep the field in view
+const vv = window.visualViewport;
+function fit() {
+  if (!d?.open || (vv.scale > 1.01 && !d.classList.contains('iq-kb'))) return;
+  const on = vv.scale <= 1.01 && innerHeight - vv.height > 120, low = on && vv.height < 340;
+  const was = d.style.getPropertyValue('--vh');
+  d.classList.toggle('iq-kb', on); d.classList.toggle('iq-low', low);
+  if (!on) { d.style.removeProperty('--vh'); d.style.removeProperty('--vy'); return; }
+  d.style.setProperty('--vh', `${vv.height}px`); d.style.setProperty('--vy', `${vv.offsetTop}px`);
+  if (was !== `${vv.height}px` && document.activeElement?.matches('.iq input,.iq textarea')) document.activeElement.scrollIntoView({ block: 'center' });
+}
+vv?.addEventListener('resize', fit); vv?.addEventListener('scroll', fit);
 // ----- validation
 function mark(name, text) {
   const p = name && $(`#iq-${name}-e`);
@@ -86,7 +98,7 @@ function check(n) {
   want('email', isEmail(v.email), v.email ? 'This email does not look right. Example: name@mail.com' : 'Please add your email, so I can reply.');
   if (!bad.length) return true;
   if (STEP_OF[bad[0]] !== step) go(STEP_OF[bad[0]], true);
-  form.querySelector(`[name="${bad[0]}"]`).focus();
+  form.querySelector(`[name="${bad[0]}"]`).focus(); $(`#iq-${bad[0]}-e`).scrollIntoView({ block: 'nearest' });
   return false;
 }
 
