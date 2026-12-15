@@ -65,8 +65,11 @@ export async function POST(request) {
   // spam: a field people never see was filled in, or the four steps took under three seconds
   if (body.website || !(Number(body.elapsed) >= 3000)) return reply(422, { ok: false, code: 'spam' });
 
-  const { RESEND_API_KEY: key, CONTACT_TO_EMAIL: to, CONTACT_FROM_EMAIL: sender } = process.env;
+  const { RESEND_API_KEY: key, CONTACT_TO_EMAIL: to, CONTACT_FROM_EMAIL: own = '' } = process.env;
   if (!key || !to) { console.error('inquiry: RESEND_API_KEY or CONTACT_TO_EMAIL is not set'); return reply(503, { ok: false, code: 'config' }); }
+  // an empty or badly written sender would make Resend refuse every inquiry, so only a real address replaces its test sender
+  const sender = /^(?:[^<>@]*<[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+>|[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+)$/.test(own.trim()) ? own.trim() : 'Portfolio <onboarding@resend.dev>';
+  if (own.trim() && sender !== own.trim()) console.warn('inquiry: CONTACT_FROM_EMAIL is not a valid address, using the Resend test sender');
 
   // the same inquiry sent twice counts once
   const id = createHash('sha256').update(JSON.stringify(d)).digest('hex');
@@ -83,7 +86,7 @@ export async function POST(request) {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', 'idempotency-key': createHash('sha256').update(id + when.getTime()).digest('hex') },
-      body: JSON.stringify({ from: sender || 'Portfolio <onboarding@resend.dev>', to: [to], reply_to: d.email, ...email(d, date) }),
+      body: JSON.stringify({ from: sender, to: [to], reply_to: d.email, ...email(d, date) }),
       signal: AbortSignal.timeout(9000),
     });
     const result = await r.json().catch(() => null);
