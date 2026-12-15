@@ -51,3 +51,12 @@ Hero redesign (frame, "+" corners, "Abhigyan Das" headline, extra lights) → `b
 - `upload()` sends pictures (in strips of 1024 rows) and geometry to the graphics card in pieces and waits for each to finish.
 - The light and detailed models contain the same pictures. They are fingerprinted, and the detailed model reuses the ones already uploaded.
 - `unpack()` expects this file layout: one mesh, one material, three JPEG pictures, meshopt-compressed Int16 positions, Int8 normals, Uint16 UVs and Uint32 indices. A re-exported model needs the same layout, and new `ED` eye data.
+
+## Hero content
+
+- Availability: edit the text in `.h-status`, or set `data-available="no"` on it to hide the line. The location is the next `<p>`.
+- The hero text hangs from one line just above the shirt print (`.hero__txt { bottom }`), so the print is never covered. On phones the buttons and the availability line sit below the print.
+- `.hero` is above the Résumé layer but ignores the pointer, except for its buttons, which switch off once faded out.
+- "Explore My Work" scrolls to where the first Works column has finished sliding in, not to the section's start, which is empty.
+- The name is the headline (`.h-title`); the three-part tagline below it is `.h-tag`.
+- If the headline changes, also update the page title, the Open Graph tags and `assets/images/share-card.jpg`.
