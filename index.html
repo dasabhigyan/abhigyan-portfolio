@@ -70,6 +70,29 @@ p{margin:0;text-wrap:pretty}
 .nav .cta{padding:.5rem 1.05rem;border:1px solid rgba(246,243,230,.3);border-radius:99px;background:rgba(30,36,28,.38);color:#F1EEDF;font:700 .78rem/1 var(--ui);letter-spacing:.06em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .3s var(--ease),background .3s var(--ease),transform .2s var(--ease)}
 .nav .gh{display:grid;place-items:center;flex:none;box-sizing:border-box;width:calc(1.78rem + 2px);height:calc(1.78rem + 2px);padding:0;margin-right:.6rem;background:rgba(30,36,28,.8)}.gh svg{width:1.15rem;height:1.15rem;display:block}
 .nav .cta:hover{border-color:#F6F3E6;background:rgba(30,36,28,.6)}.nav .gh:hover{background:#1e241c}
+/* section links (wide screens), a menu button (everything else), a progress line, and a header that steps aside while reading down */
+.nav{transition:transform .5s var(--ease)}.nav.up:not(:has(:focus-visible)){transform:translateY(-120%)}.nav .cta[aria-current]{border-color:#e8cfa8}
+.n-main{display:none;position:relative;pointer-events:auto;margin-right:.6rem;padding:0 .4rem;border:1px solid rgba(246,243,230,.3);border-radius:99px;background:rgba(30,36,28,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.n-main>:is(a,button),.n-sub a{position:relative;display:flex;align-items:center;gap:.35rem;height:1.78rem;margin:0;padding:0 .65rem;border:0;background:none;color:rgba(241,238,223,.84);font:700 .78rem/1 var(--ui);letter-spacing:.04em;cursor:pointer;transition:color .3s}
+.n-main>:is(a,button)::before{content:"";position:absolute;inset:-.5rem 0}
+.n-main>:is(a,button)::after{content:"";position:absolute;left:.65rem;right:.65rem;bottom:.2rem;height:1px;background:#e8cfa8;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.n-main [aria-current],.n-main .on,.n-main :is(a,button):hover{color:#fff}.n-main>:is([aria-current],.on)::after{transform:none}
+.n-main svg{width:.55rem;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .35s var(--ease)}.n-main [aria-expanded=true] svg{transform:rotate(180deg)}
+.n-sub{position:absolute;top:calc(100% + .5rem);left:50%;width:10.5rem;margin-left:-3.4rem;padding:.4rem;border:1px solid rgba(246,243,230,.2);border-radius:1rem;background:#1f2321;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .35s var(--ease),visibility 0s .2s}
+.n-main [aria-expanded=true]+.n-sub{visibility:visible;opacity:1;transform:none;transition-delay:0s}.n-sub a{height:2.5rem;padding:0 .8rem;border-radius:.65rem}.n-sub a:hover{background:rgba(255,255,255,.07)}
+.n-sub a::after,.n-menu a::after{content:"";width:.36rem;height:.36rem;margin-left:auto;border-radius:50%;background:#e8cfa8;transform:scale(0);transition:transform .35s var(--ease)}:is(.n-sub,.n-menu) a[aria-current]::after{transform:none}
+.n-btn,.n-x{position:relative;display:grid;place-items:center;flex:none;width:calc(1.78rem + 2px);height:calc(1.78rem + 2px);padding:0;border:1px solid rgba(246,243,230,.3);border-radius:50%;background:rgba(30,36,28,.8);color:#f1eedf;cursor:pointer;pointer-events:auto}.n-btn{margin-left:.6rem}
+:is(.n-btn,.n-x)::after{content:"";position:absolute;inset:-.5rem -.4rem}:is(.n-btn,.n-x) svg{width:1rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.n-lock{overflow:hidden}.n-lock.n-bar{scrollbar-gutter:stable}
+.n-menu{position:fixed;inset:calc(env(safe-area-inset-top,0px) + .55rem) max(.6rem,var(--pad) - .7rem) auto auto;width:min(17rem,100vw - 1.2rem);max-height:calc(100dvh - 1.1rem);margin:0;padding:.55rem .65rem .8rem;overflow:auto;overscroll-behavior:contain;border:1px solid rgba(246,243,230,.2);border-radius:1.3rem;background:#1f2321;color:#f3f2ea;opacity:0;transform:translateY(-10px);transition:opacity .22s,transform .4s var(--ease),display .22s allow-discrete,overlay .22s allow-discrete}
+.n-menu[open]{opacity:1;transform:none}@starting-style{.n-menu[open]{opacity:0;transform:translateY(-10px)}}.n-menu::backdrop{background:rgba(20,24,21,.5)}
+.n-menu .n-x{margin-left:auto}.n-menu a{display:flex;align-items:center;min-height:2.85rem;padding:0 .75rem;border-radius:.8rem;color:rgba(255,255,255,.84);font:800 1.08rem/1.2 var(--ui);text-decoration:none;transition:color .3s}.n-menu a[aria-current],.n-menu a:hover{color:#fff}.n-menu a:active{background:rgba(255,255,255,.07)}
+.n-menu li li{margin-left:.75rem;border-left:1px solid rgba(255,255,255,.16)}.n-menu li li a{min-height:2.75rem;font-size:.94rem;font-weight:700}.n-menu ul{list-style:none;margin:0;padding:0}
+@media(min-width:73.75rem){.n-main{display:flex}.n-btn{display:none}}
+@media(max-height:29rem){.n-menu a,.n-menu li li a{min-height:2.75rem}.n-menu{width:min(26rem,100vw - 1.2rem)}.n-menu>nav>ul{columns:2}.n-menu>nav>ul>li{break-inside:avoid}}
+.n-prog{position:fixed;inset:0 0 auto;height:1.5px;z-index:21;pointer-events:none}.n-prog i{display:block;height:100%;background:#e8cfa8;transform:scaleX(0);transform-origin:left}
+.skip{position:fixed;left:1rem;top:-4rem;z-index:50;padding:.7rem 1.1rem;border-radius:99px;background:#f1eedf;color:var(--ink);font:700 1rem/1.65 var(--ui);text-decoration:none}.skip:focus{top:1rem}
+@media(prefers-reduced-motion:reduce){.nav,.nav *,.nav *::after,.n-menu,.n-menu *::after{transition:none!important}}
 
 /* hero: full-screen scene, character is the background */
 #bg{position:fixed;inset:0;z-index:-1;background:
@@ -295,7 +318,7 @@ main{position:relative;z-index:1}
 .foot a{text-underline-offset:.25em;transition:color .3s}.foot a:hover,.foot a:focus-visible{color:var(--mint)}
 [tabindex="-1"]:focus{outline:none}
 /* contact */
-.contact{padding-block:clamp(6rem,18vh,12rem) 3rem;border-top:1px solid var(--bark)}
+.contact{padding-block:clamp(5rem,12vh,8rem) 3rem;border-top:1px solid var(--bark)}
 .no-gl .contact{background:var(--ink)}
 .contact h2{font-size:clamp(3rem,10vw,6rem)}
 .contact__lines{margin-top:2rem;display:grid;gap:.6rem;font-size:1.05rem}
@@ -320,11 +343,17 @@ main{position:relative;z-index:1}
 <div id="grade" aria-hidden="true"></div>
 <div id="tone" aria-hidden="true"></div>
 <div id="grain" aria-hidden="true"></div>
+<a class="skip" href="#top">Skip to content</a>
 <header class="nav">
   <a class="mark" href="#top" aria-label="Abhigyan, back to top">Abhigyan</a>
+  <nav class="n-main" aria-label="Main"><a href="#top">Home</a><a href="#resume">Résumé</a><button type="button" aria-expanded="false" aria-controls="n-sub">Work <svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><div class="n-sub" id="n-sub"><a href="#work">Works</a><a href="#projects">Development</a><a href="#videos">Video Editing</a></div><a href="#services">Services</a></nav>
   <a class="cta gh" href="https://github.com/dasabhigyan/abhigyan-portfolio" target="_blank" rel="noopener" aria-label="View code on GitHub" title="View code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
   <a class="cta" href="#contact">Contact</a>
+  <button type="button" class="n-btn" aria-label="Open menu" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h12M2 10.5h12"/></svg></button>
 </header>
+<dialog class="n-menu" aria-label="Menu" data-lenis-prevent><button type="button" class="n-x" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></button>
+  <nav aria-label="Menu"><ul><li><a href="#top">Home</a></li><li><a href="#resume">Résumé</a></li><li><a href="#work">Works</a><ul><li><a href="#projects">Development</a></li><li><a href="#videos">Video Editing</a></li></ul></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul></nav></dialog>
+<div class="n-prog" aria-hidden="true"><i></i></div>
 
 <main id="top">
 <section class="hero" data-anchor="hero">
@@ -621,10 +650,6 @@ window.__3d=(function(){
       lenis.on("scroll",ScrollTrigger.update);
       gsap.ticker.add(function(t){lenis.raf(t*1000)});
       gsap.ticker.lagSmoothing(0);
-      document.querySelectorAll('a[href^="#"]').forEach(function(a){
-        a.addEventListener("click",function(e){var id=a.getAttribute("href");var el=id==="#top"?0:document.querySelector(id);if(el!==null){e.preventDefault();if(id==="#work"){var ws=wtl.scrollTrigger;lenis.scrollTo(ws.start+(ws.end-ws.start)*lead*lk/(1-lead*(1-lk))/wtl.duration(),{duration:1.8})} // Works starts empty: land where its first column has slid into place
-            else lenis.scrollTo(el,{offset:0});var f=el||document.getElementById("top");f.tabIndex=-1;f.focus({preventScroll:true})}});
-      });
     }
     // hero: disappear while scrolling away
     var hb=document.querySelectorAll(".hero .btn");
@@ -667,6 +692,11 @@ window.__3d=(function(){
        .fromTo(".w-prog i",{scaleX:0},{scaleX:1,duration:1,immediateRender:true},0)
        .to(".w-hint",{opacity:0,duration:.08},.92)
        .to({}, {duration:.12},1);
+    // where to land: Résumé and Works open on an empty moment, so go on to where their content has arrived
+    window.__lenis=lenis;window.__land=function(id){
+      var w=id==="work",st=(w?wtl:rtl).scrollTrigger;
+      return st.start+(st.end-st.start)*(w?lead*lk/(1-lead*(1-lk))/wtl.duration():.06);
+    };
     var pick=function(){var y=window.scrollY,c=y>=wtl.scrollTrigger.start?camW:y>=rtl.scrollTrigger.start?camR:camH;CAM.az=c.az;CAM.el=c.el;CAM.zoom=c.zoom;CAM.sx=c.sx;CAM.sy=c.sy;CAM.dark=c.dark};
     gsap.ticker.add(pick);
     // keyboard: Tab inside the pinned sections scrolls to the focused link (they move with transforms, so the browser can't do it)
@@ -701,8 +731,101 @@ window.__3d=(function(){
       gsap.from(el,{y:36,opacity:0,duration:1.1,ease:"expo.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}});
     });
 
-    return function(){gsap.ticker.remove(pick);act.classList.remove("off");document.removeEventListener("focusin",seek);CAM.az=CAM.el=CAM.sx=CAM.sy=CAM.dark=0;CAM.zoom=1;document.documentElement.classList.remove("res-pin","js-works");if(lenis)lenis.destroy()};
+    return function(){gsap.ticker.remove(pick);act.classList.remove("off");document.removeEventListener("focusin",seek);CAM.az=CAM.el=CAM.sx=CAM.sy=CAM.dark=0;CAM.zoom=1;document.documentElement.classList.remove("res-pin","js-works");if(lenis)lenis.destroy();window.__lenis=window.__land=null};
   });
+})();
+</script>
+<script type="module">
+// Getting around: section links, the active section, the progress line, the header and the address bar. Scrolling itself stays with the browser and Lenis.
+(function(){
+  var IDS=["top","resume","work","projects","videos","services","contact"],ALSO={home:"top",about:"top",works:"work",development:"projects","video-editing":"videos"};
+  var $=function(s){return document.querySelector(s)},nav=$(".nav"),menu=$(".n-menu"),btn=$(".n-btn"),work=$(".n-main button"),bar=$(".n-prog i"),root=document.documentElement;
+  var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]:not(.mark),.n-menu a'));
+  var max=1,marks=[],now="",going="",ly=scrollY,run=0,queued=false,touched=false;
+  var known=function(h){h=h.replace(/^#/,"");h=ALSO[h]||h;return IDS.indexOf(h)<0?"":h};
+  // pinned sections move inside a spacer, which keeps the true place
+  var top=function(id){if(id==="top")return 0;var e=document.getElementById(id),p=e.parentNode;return(p.classList.contains("pin-spacer")?p:e).getBoundingClientRect().top+scrollY};
+  var land=function(id){return Math.round(window.__land&&(id==="work"||id==="resume")?__land(id):top(id))};
+
+  // ----- positions are measured when the layout changes, never while scrolling
+  function measure(){
+    max=Math.max(1,root.scrollHeight-innerHeight);
+    marks=IDS.map(function(id){var t=top(id);return id==="top"?-1:id==="work"&&window.__land?(t+land(id))/2:Math.min(t-innerHeight*.45,max-8)});
+    frame();
+  }
+  var mq=0,remeasure=function(){cancelAnimationFrame(mq);mq=requestAnimationFrame(measure)};
+  if(window.ResizeObserver)new ResizeObserver(remeasure).observe(document.body);
+  addEventListener("resize",remeasure);if(window.ScrollTrigger)ScrollTrigger.addEventListener("refresh",remeasure);
+
+  function active(id){
+    if(id===now)return;now=id;
+    links.forEach(function(a){if(a.getAttribute("href")==="#"+id)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")});
+    work.classList.toggle("on",id==="work"||id==="projects"||id==="videos");
+  }
+  function frame(){
+    queued=false;var y=scrollY,d=y-ly,i=marks.length;ly=y;
+    bar.style.transform="scaleX("+Math.min(1,Math.max(0,y/max)).toFixed(4)+")";
+    if(!going){while(i-->1&&y<marks[i]);active(IDS[Math.max(0,i)])}
+    run=d*run<0?d:run+d; // distance since the last change of direction, so small movements change nothing
+    if(y<innerHeight*.6||going||run<-24)nav.classList.remove("up");
+    else if(run>70&&work.getAttribute("aria-expanded")!=="true")nav.classList.add("up");
+  }
+  addEventListener("scroll",function(){if(!queued){queued=true;requestAnimationFrame(frame)}},{passive:true});
+
+  // ----- moving to a section. Any wheel, touch or scroll key takes over at once
+  function arrived(){if(going){going="";run=0;frame()}}
+  function halt(){if(going&&window.__lenis){__lenis.stop();__lenis.start()}arrived()}
+  var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  function go(id,still){
+    var y=Math.min(land(id),max),l=window.__lenis;
+    if(still||!l){scrollTo(0,y);if(l){l.stop();l.start()}active(id);return}
+    going=id;active(id);nav.classList.remove("up");
+    l.scrollTo(y,{duration:Math.min(1.8,.8+Math.sqrt(Math.abs(y-scrollY)/innerHeight)*.32),easing:ease,onComplete:arrived});
+    if(Math.abs(y-scrollY)<2)arrived();
+  }
+  ["wheel","touchstart"].forEach(function(n){addEventListener(n,function(){touched=true;if(going)halt()},{passive:true})});
+  addEventListener("keydown",function(e){if(/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)){touched=true;if(going)halt()}});
+  addEventListener("pointerdown",function(){touched=true},{passive:true});
+
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]'),id=a&&known(a.getAttribute("href"));
+    if(!id||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();if(menu.open)menu.close();sub(false);
+    var u=location.pathname+location.search+(id==="top"?"":"#"+id);
+    if(u!==location.pathname+location.search+location.hash)history.pushState({s:1},"",u); // Back returns to the place left
+    var f=document.getElementById(id);f.tabIndex=-1;f.focus({preventScroll:true});
+    go(id);
+  });
+
+  // ----- the address bar: shared links, refresh, Back and Forward. The browser restores positions; this only corrects what it cannot know
+  var keep=history.state&&history.state.y,kind=(performance.getEntriesByType("navigation")[0]||{}).type,first=known(location.hash);
+  history.replaceState(Object.assign({},history.state,{s:1}),"");
+  function settle(){
+    if(touched||going)return;measure();
+    if(kind==="navigate"||kind==="prerender"){if(location.hash&&first)go(first,true)}
+    else if(keep!=null&&Math.abs(scrollY-Math.min(keep,max))>1)go0(Math.min(keep,max));
+  }
+  function go0(y){scrollTo(0,y);if(window.__lenis){__lenis.stop();__lenis.start()}}
+  addEventListener("pagehide",function(){history.replaceState(Object.assign({},history.state,{y:Math.round(scrollY)}),"")});
+  addEventListener("popstate",halt);
+  addEventListener("hashchange",function(){if(history.state)return;var id=known(location.hash);history.replaceState({s:1},"");if(id)go(id,true)}); // typed by hand
+  settle();if(document.readyState!=="complete")addEventListener("load",function(){setTimeout(settle,0)});if(document.fonts)document.fonts.ready.then(function(){requestAnimationFrame(function(){requestAnimationFrame(settle)})});
+
+  // ----- Work: a small list under the header
+  function sub(on){work.setAttribute("aria-expanded",on)}
+  work.addEventListener("click",function(){sub(work.getAttribute("aria-expanded")!=="true")});
+  nav.addEventListener("keydown",function(e){if(e.key==="Escape"&&work.getAttribute("aria-expanded")==="true"){sub(false);work.focus()}});
+  nav.addEventListener("focusout",function(e){if(e.relatedTarget&&e.relatedTarget!==work&&!$(".n-sub").contains(e.relatedTarget))sub(false)});
+  document.addEventListener("pointerdown",function(e){if(!e.target.closest(".n-sub")&&!work.contains(e.target))sub(false)});
+
+  // ----- the menu on smaller screens: a modal dialog, so Escape, focus and the page behind are handled by the browser
+  btn.addEventListener("click",function(){
+    halt();root.classList.toggle("n-bar",innerWidth>root.clientWidth);root.classList.add("n-lock");menu.showModal();
+  });
+  $(".n-x").addEventListener("click",function(){menu.close()});
+  menu.addEventListener("click",function(e){if(e.target!==menu)return;var r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)menu.close()});
+  menu.addEventListener("close",function(){root.classList.remove("n-lock","n-bar")});
+  matchMedia("(min-width:73.75rem)").addEventListener("change",function(e){if(e.matches&&menu.open)menu.close()});
 })();
 </script>
 <script type="module">

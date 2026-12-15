@@ -100,10 +100,19 @@ Hero redesign (frame, "+" corners, "Abhigyan Das" headline, extra lights) → `b
 - **Version numbers:** rerun `node tools/build-projects.mjs` after changing `inquiry` or `track` files.
 - **Rollback:** copy `backups/v41-pre-contact/` back over the project; remove `api/`, `.env.example`, `tools/serve.mjs`, `assets/js/inquiry.js`, `assets/js/track.js` and `assets/css/inquiry.css`.
 
-## Résumé PDF and profile links (built, waiting for approval)
+## Résumé PDF and profile links (approved)
 - **PDF:** `data/resume.mjs` holds the words, `node tools/build-resume.mjs` makes `assets/resume/Abhigyan_Das_Resume.pdf` (A4, real text and links) and `preview.png` with the installed Chrome. Run `node tools/build-projects.mjs` afterwards, so the page gets the new version number. It warns if the résumé passes one page.
 - **Viewer:** "View Résumé" loads `assets/js/resume.js` and `assets/css/resume.css` on first use. A mouse computer with a PDF reader shows the real PDF; phones and other browsers show a picture that opens the PDF. If the script fails, the link opens the PDF itself.
 - **Profiles:** `data/profiles.mjs` is the only place to edit a profile address. The build writes the "Find Me Elsewhere." group, the Contact links, links marked `data-profile="id"` (Works) and the `sameAs` list; the PDF reads it too. A profile needs a checked address and `visible: true`.
 - **Scroll:** the buttons share the heading's fade in and out. The profile group is inside `.r-list`, so the pinned length and camera did not change; the list moves slightly faster.
 - **Links at the end of the Résumé on phones:** the Works pin wrapper covered them, so it now lets taps through.
 - **Rollback:** restore `index.html`, `data`, `tools`, `work`, `docs`, `assets/js/track.js` and `sitemap.xml` from `backups/v42-pre-resume/`, then remove `assets/resume/`, `assets/js/resume.js`, `assets/css/resume.css`, `data/resume.mjs`, `data/profiles.mjs` and `tools/build-resume.mjs`.
+
+## Navigation and scrolling (approved)
+- **Where:** all in `index.html`: the header, `.n-menu` and `.n-prog` markup, the "section links" styles, and the script block that starts "Getting around".
+- **Header:** section links show from 73.75rem (1180px); below that a menu button opens a modal `<dialog>`. It hides after about 70px down and returns after about 24px up, and never hides while a key-focused item or the Work list is in use.
+- **Active section:** section positions are measured when the layout changes (ResizeObserver, ScrollTrigger refresh), not while scrolling. An observer alone cannot judge the two pinned sections.
+- **Landing points:** `__land("resume" | "work")` gives the place where a pinned section has its content on screen. Other sections land on their top edge.
+- **Addresses:** existing ids are unchanged. `#development`, `#video-editing`, `#works`, `#about` and `#home` are also accepted (the last two open the top). A link click adds one history entry; scrolling adds none. The scroll position is stored on leaving and corrected on return.
+- **Spacing:** only Contact's top padding changed, `clamp(6rem,18vh,12rem)` to `clamp(5rem,12vh,8rem)`.
+- **Rollback:** restore `index.html` and `docs` from `backups/v43-pre-navigation/`.
