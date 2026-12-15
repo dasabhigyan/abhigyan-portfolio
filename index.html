@@ -201,9 +201,9 @@ main{position:relative;z-index:1}
 .sv-label{font:500 clamp(1.5rem,2.2vw,2.1rem)/1 var(--cormo);color:#fff;margin-bottom:1.1rem}
 .sv-head h2{font-size:clamp(2.6rem,5.4vw,4.6rem);color:#f3f2ea}
 .sv-intro{font:600 .98rem/1.6 var(--ui);color:rgba(255,255,255,.76);max-width:35rem;margin-top:1.1rem}
-.sv-grid{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(2rem,5vh,3rem);border-top:1px solid rgba(255,255,255,.12)}
-.sv-card{position:relative;padding:1.7rem clamp(1.25rem,3vw,2.8rem) 1.9rem 0;border-bottom:1px solid rgba(255,255,255,.12);cursor:pointer}
-.sv-card:nth-child(even){padding-left:clamp(1.25rem,3vw,2.8rem);padding-right:0;border-left:1px solid rgba(255,255,255,.12)}
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(2rem,5vh,3rem);border-top:1px solid rgba(255,255,255,.12)}
+.sv-card{position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;padding:1.7rem clamp(1.25rem,2.4vw,2.4rem) 1.9rem;border-bottom:1px solid rgba(255,255,255,.12);cursor:pointer}
+.sv-card:first-child{padding-left:0}.sv-card:last-child{padding-right:0}.sv-card+.sv-card{border-left:1px solid rgba(255,255,255,.12)}
 .sv-top{display:flex;justify-content:space-between;align-items:center}
 .sv-card .w-no{overflow:hidden;padding-block:.2rem;transition:color .4s}.sv-card .w-no b{display:block;font-weight:inherit}
 .sv-ic{width:1.65rem;height:1.65rem;fill:none;stroke:#e8cfa8;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;transition:transform .55s var(--ease)}
@@ -232,10 +232,11 @@ main{position:relative;z-index:1}
 .sv-end p{font:600 .94rem/1.55 var(--ui);color:rgba(255,255,255,.76);margin-top:.4rem}
 @media(hover:hover){.sv-card:hover .w-no{color:#e8cfa8}.sv-card:hover .sv-ic{transform:translate(-3px,-2px) rotate(-4deg)}.sv-link:hover{color:#fff;border-color:#e8cfa8}.sv-link:hover i{transform:translate(2px,-2px)}}
 /* wide screens: the list sits beside the text, so opening it moves nothing else in the card */
-@media(min-width:1100px){.sv-card{display:grid;grid-template-columns:1fr 15rem;grid-template-rows:auto auto auto 1fr;column-gap:1.25rem}.sv-top{grid-column:1/-1}.sv-inc{grid-column:2;grid-row:2/5;margin-top:.85rem}
+@media(min-width:1100px){
 .sv-head{display:grid;grid-template-columns:1.4fr 1fr;column-gap:3rem;align-items:end}.sv-label{grid-column:1/-1}.sv-intro{margin:0 0 .4rem}}
 /* phones: one column; the lists read as a sentence to stay short */
-@media(max-width:699.98px){.sv-grid{grid-template-columns:1fr}.sv-card,.sv-card:nth-child(even){padding:1.35rem 0 1.5rem;border-left:0}.sv-list li{display:inline-block;padding:0;line-height:1.75}.sv-list li:not(:last-child)::after{content:"·";margin:0 .45rem;color:rgba(255,255,255,.5)}.sv-inc{margin-top:.7rem}
+@media(max-width:899.98px){.sv-grid{grid-template-columns:1fr}.sv-grid .sv-card{grid-row:auto;grid-template:auto auto 1fr/1fr 1fr;column-gap:2rem;padding-inline:0;border-left:0}.sv-top{grid-column:1/-1}.sv-inc{grid-column:2;grid-row:2/4;margin-top:.85rem}}
+@media(max-width:699.98px){.sv-grid .sv-card{display:block;padding-block:1.35rem 1.5rem}.sv-list li{display:inline-block;padding:0;line-height:1.75}.sv-list li:not(:last-child)::after{content:"·";margin:0 .45rem;color:rgba(255,255,255,.5)}.sv-inc{margin-top:.7rem}
 .sv-how ol{grid-template-columns:1fr;border-top:0;border-left:1px solid rgba(255,255,255,.22);margin-left:4px;gap:.85rem}.sv-how li{display:grid;grid-template-columns:1.9rem 5.2rem 1fr;align-items:baseline;padding:0 0 0 1.2rem}.sv-how li::before{left:-5px;top:.4rem}.sv-how h4{margin:0;font-size:.95rem}}
 @media(prefers-reduced-motion:reduce){.serv *,.serv *::before,.serv *::after{transition:none!important}}
 /* projects (beyond the shared .serv styles above) */
@@ -292,11 +293,18 @@ main{position:relative;z-index:1}
 .contact{padding-block:clamp(6rem,18vh,12rem) 3rem;border-top:1px solid var(--bark)}
 .no-gl .contact{background:var(--ink)}
 .contact h2{font-size:clamp(3rem,10vw,6rem)}
-.contact__lines{margin-top:2.5rem;display:grid;gap:.6rem;font-size:1.05rem}
+.contact__lines{margin-top:2rem;display:grid;gap:.6rem;font-size:1.05rem}
 .contact__lines a{text-decoration:none;border-bottom:1px solid var(--bark);transition:color .3s,border-color .3s}.contact__lines a:hover,.contact__lines a:focus-visible{color:var(--mint);border-color:var(--mint)}
-.foot{margin-top:6rem;display:flex;justify-content:space-between;color:var(--dim);font-size:.85rem}
+.foot{margin-top:clamp(2.5rem,7vh,4.5rem);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.15rem 1.5rem;color:#a3a9a4;font-size:.85rem}.c-made{flex-basis:100%}
+.c-intro{font:600 1.05rem/1.6 var(--ui);color:rgba(255,255,255,.84);max-width:33rem;margin-top:1.2rem;text-wrap:pretty}
+.c-go{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem;margin-top:1.6rem}.c-go .btn{min-height:2.85rem;padding-inline:1.4rem;cursor:pointer}.c-go .btn[aria-busy]{cursor:progress}
+.c-go .h-status{margin:0;font:700 .8rem/1.45 var(--ui);letter-spacing:.02em;color:rgba(255,255,255,.84)}.c-go .h-status:empty{display:none}
+.c-copy{position:relative;margin-left:.7rem;padding:0;border:0;background:none;color:var(--mint);font:700 .84rem/1.6 var(--ui);cursor:pointer;transition:color .3s}.c-copy::after{content:"";position:absolute;inset:-.55rem -.6rem}.c-copy:hover{color:#fff}.c-copy span{display:inline-block;min-width:4.3em;text-align:left}.c-work{display:none}
+.c-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* short phones: tighter spacing, so the ape and its speech bubble clear the header at the end of the page */
-@media(max-width:55.99rem){.contact{padding-bottom:clamp(1.5rem,20svh - 6.5rem,3rem)}.contact__lines{margin-top:clamp(1.5rem,13.3svh - 3.8rem,2.5rem)}.foot{margin-top:clamp(2rem,53.3svh - 19.3rem,6rem)}}
+@media(max-width:55.99rem){.contact{padding-bottom:clamp(1.5rem,20svh - 6.5rem,3rem)}.contact__lines{margin-top:1.5rem}.foot{margin-top:clamp(1.4rem,20svh - 8.5rem,4rem)}}
+@media(max-width:699.98px){.c-made{display:none}.c-anchor{max-height:28svh}.c-go{margin-top:1.3rem}}
+@media(min-width:56rem){.c-work{display:inline}}
 @media(max-width:55.99rem) and (max-height:700px){.contact h2{font-size:clamp(2.6rem,10vw,6rem)}.contact__g{gap:1.6rem}.c-anchor{max-height:26svh}.c-say:not(.c-say--hero){font-size:1.2rem;padding:.5rem .95rem .55rem}.foot{margin-top:1.4rem}}
 
 </style>
@@ -321,7 +329,7 @@ main{position:relative;z-index:1}
     <p class="h-tag"><span>I Build.</span> <span>I Create.</span> <span>I Capture.</span></p>
     <p class="h-desc">I help individuals and businesses bring their ideas to life through development and visual storytelling.</p>
     <div class="h-cta"><a class="btn btn--main" href="#work">Explore My Work <i aria-hidden="true">↗</i></a><a class="btn" href="#contact">Let's Talk <i aria-hidden="true">↗</i></a></div>
-    <!-- Availability: edit the text below, or set data-available="no" to hide the line. -->
+    <!-- Availability: edit the text below, or set data-available="no" to hide the line. The Contact section shows the same line. -->
     <div class="h-foot"><p class="h-status" data-available="yes">Available for projects &amp; collaborations</p><p>Based in India</p></div>
   </div>
   <div class="scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
@@ -408,6 +416,38 @@ main{position:relative;z-index:1}
 </section>
 <!-- projects:end -->
 
+<!-- Made from data/videos.mjs by tools/build-projects.mjs: edit the data, not this part. -->
+<!-- videos:start -->
+<link rel="stylesheet" href="/assets/css/video.css?v=ee4ece05">
+<section class="serv vd" id="videos" aria-labelledby="vd-h">
+  <header class="sv-head">
+    <p class="sv-label">Video Editing</p>
+    <h2 id="vd-h">Beyond the Frame.</h2>
+    <p class="sv-intro">Turning raw footage into compelling visual stories through creative editing, motion and sound.</p>
+  </header>
+  <div class="vd-grid">
+    <article class="vd-card" data-cat="cinematic short-form" style="--r:1.7778">
+      <div class="vp" data-vp="rooh" data-name="Rooh" data-seconds="34.76" style="--r:1.7778" data-src="/assets/videos/music.mp4" data-preview="/assets/videos/rooh-preview.mp4"><img src="/assets/projects/rooh/poster.webp" width="640" height="360" alt="The word Rooh in white script over a blue staircase" loading="lazy" decoding="async"><button type="button" class="vp-go" aria-label="Play Rooh, 35 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.200v13.600L19 12Z"/></svg></button></div>
+      <p class="vd-meta"><span class="w-no" aria-hidden="true">01</span><span>Cinematic</span><span>0:35</span><span>16:9</span></p>
+      <h3 class="vd-name">Rooh</h3>
+      <p class="vd-sum">A short film announcing the song Rooh.</p>
+      <p class="vd-tags"><span>Music video</span><span>Story told in three captions</span></p>
+      <p class="vd-act"><a class="sv-link" href="/work/video/rooh/" aria-label="View the Rooh case study">View Case Study <i class="fw" aria-hidden="true">→</i></a></p>
+    </article>
+    <article class="vd-card" data-cat="commercial" style="--r:1.7734">
+      <div class="vp" data-vp="patisserie" data-name="Patisserie" data-seconds="29.63" style="--r:1.7734" data-src="/assets/videos/promo-h264.mp4" data-preview="/assets/videos/patisserie-preview.mp4"><img src="/assets/projects/patisserie/poster.webp" width="720" height="406" alt="The lit Patisserie sign above the shop windows at night" loading="lazy" decoding="async"><button type="button" class="vp-go" aria-label="Play Patisserie, 30 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.200v13.600L19 12Z"/></svg></button></div>
+      <p class="vd-meta"><span class="w-no" aria-hidden="true">02</span><span>Commercial</span><span>0:30</span><span>16:9</span></p>
+      <h3 class="vd-name">Patisserie</h3>
+      <p class="vd-sum">A promotional video for Patisserie And Cafe by Hungerr Over Heels, a bakery and café in Baleshwar, Odisha.</p>
+      <p class="vd-tags"><span>Store promotion</span><span>Quick walkthrough</span></p>
+      <p class="vd-act"><a class="sv-link" href="/work/video/patisserie/" aria-label="View the Patisserie case study">View Case Study <i class="fw" aria-hidden="true">→</i></a></p>
+    </article>
+  </div>
+  <div class="vd-tech"><h3>See it in the work</h3><ul><li><button type="button" data-at="rooh@3.9" aria-label="Visual storytelling: play Rooh from 0:04">Visual storytelling <small>Rooh 0:04</small></button></li><li><button type="button" data-at="rooh@12.6" aria-label="On-screen titles: play Rooh from 0:13">On-screen titles <small>Rooh 0:13</small></button></li><li><button type="button" data-at="rooh@28" aria-label="Creative transitions: play Rooh from 0:28">Creative transitions <small>Rooh 0:28</small></button></li><li><button type="button" data-at="patisserie@8.9" aria-label="Short-form pacing: play Patisserie from 0:09">Short-form pacing <small>Patisserie 0:09</small></button></li></ul></div>
+</section>
+<script type="module" src="/assets/js/video.js?v=c5b7176e"></script>
+<!-- videos:end -->
+
 <section class="serv" id="services" aria-labelledby="sv-h">
   <header class="sv-head">
     <p class="sv-label">Services</p>
@@ -436,17 +476,7 @@ main{position:relative;z-index:1}
       </div>
     </article>
     <article class="sv-card">
-      <div class="sv-top" aria-hidden="true"><span class="w-no"><b>03</b></span><svg class="sv-ic" viewBox="0 0 24 24"><path d="M4.5 7.5h3L9.2 5h5.6l1.7 2.5h3A1.5 1.5 0 0 1 21 9v8.500a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500V9a1.500 1.500 0 0 1 1.500-1.500Z"/><circle cx="12" cy="13" r="3.400"/></svg></div>
-      <h3 class="sv-t"><button type="button" aria-expanded="false" aria-controls="sv-photo">Photography</button></h3>
-      <p class="sv-d">Capturing moments with purpose, perspective, and personality.</p>
-      <div class="sv-inc">
-        <ul class="sv-list"><li>Portrait photography</li><li>Event photography</li><li>Product photography</li></ul>
-        <div class="sv-fold" id="sv-photo"><ul class="sv-list"><li>Creative photography</li><li>Photo editing and retouching</li><li>Visual storytelling</li></ul></div>
-        <span class="sv-more" aria-hidden="true"><i></i><span>3 more</span><span>Show less</span></span>
-      </div>
-    </article>
-    <article class="sv-card">
-      <div class="sv-top" aria-hidden="true"><span class="w-no"><b>04</b></span><svg class="sv-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.600"/><circle cx="5" cy="5.500" r="1.700"/><circle cx="19" cy="5.500" r="1.700"/><circle cx="5" cy="18.500" r="1.700"/><circle cx="19" cy="18.500" r="1.700"/><path d="m6.300 6.700 3.700 3.500M17.700 6.700 14 10.200M6.300 17.300l3.700-3.500M17.700 17.300 14 13.800"/></svg></div>
+      <div class="sv-top" aria-hidden="true"><span class="w-no"><b>03</b></span><svg class="sv-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.600"/><circle cx="5" cy="5.500" r="1.700"/><circle cx="19" cy="5.500" r="1.700"/><circle cx="5" cy="18.500" r="1.700"/><circle cx="19" cy="18.500" r="1.700"/><path d="m6.300 6.700 3.700 3.500M17.700 6.700 14 10.200M6.300 17.300l3.700-3.500M17.700 17.300 14 13.800"/></svg></div>
       <h3 class="sv-t"><button type="button" aria-expanded="false" aria-controls="sv-ai">AI Development &amp; Automation</button></h3>
       <p class="sv-d">Building intelligent solutions for everyday problems.</p>
       <div class="sv-inc">
@@ -463,11 +493,14 @@ main{position:relative;z-index:1}
 <section class="contact" id="contact" aria-label="Contact">
   <div class="wrap contact__g"><div>
     <h2>Let’s make something.</h2>
+    <p class="c-intro">Have a project in mind? Whether it's a website, a creative video, or an AI-powered solution, let's bring your ideas to life.</p>
+    <div class="c-go"><button type="button" class="btn btn--main" aria-haspopup="dialog" data-inquiry="/assets/js/inquiry.js?v=5c5e6933" data-css="/assets/css/inquiry.css?v=825fe076">Start a Project <i aria-hidden="true">↗</i></button><p class="h-status"></p></div>
     <div class="contact__lines">
-      <span><a href="mailto:abhigyandivu@gmail.com">abhigyandivu@gmail.com</a></span>
+      <span><a href="mailto:abhigyandivu@gmail.com">abhigyandivu@gmail.com</a><button type="button" class="c-copy" aria-label="Copy email address"><span>Copy</span></button><span class="c-live" role="status"></span></span>
       <span><a href="https://github.com/dasabhigyan" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.instagram.com/abhiicapture" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/in/abhigyan-das-453031409/" target="_blank" rel="noopener">LinkedIn</a></span>
+      <span class="c-work"></span>
     </div>
-    <div class="foot"><span>© 2026 Abhigyan</span><a href="#top">Back to top</a></div>
+    <div class="foot"><span>© <span data-year>2026</span> Abhigyan Das, Creative Developer</span><a href="#top">Back to top</a><span class="c-made">Designed with intention. Built with curiosity.</span></div>
   </div><div class="c-anchor" data-anchor="contact" role="img" aria-label="The 3D ape"></div></div>
 </section>
 </main>
@@ -638,7 +671,7 @@ window.__3d=(function(){
 
     // reveals
     gsap.utils.toArray(".sv-card").forEach(function(c,i){
-      var d=innerWidth<700?0:i%2*.09,t={trigger:c,start:"top 90%",once:true};
+      var d=innerWidth<900?0:i*.09,t={trigger:c,start:"top 90%",once:true};
       gsap.from(c.children,{y:22,opacity:0,duration:.8,delay:d,stagger:.05,ease:"expo.out",clearProps:"transform,opacity",scrollTrigger:t});
       gsap.from(c.querySelector(".w-no b"),{yPercent:120,duration:.9,delay:d+.1,ease:"expo.out",clearProps:"transform",scrollTrigger:t});
     });
@@ -660,7 +693,7 @@ window.__pics=function(){document.querySelectorAll(".w-img img[data-src]").forEa
 if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.length-1].isIntersecting){o.disconnect();__pics()}},{rootMargin:"0px 0px 200% 0px"}).observe(document.getElementById("work"));else __pics();
 // Contact: once the ape is in view it says these lines by itself, a new one about every 3 seconds (longer lines stay longer), and stops when it leaves the screen
 (function(){
-  var a=document.querySelector(".c-anchor"),b=null,t1,t2,n=0,ask="",lines=["Let's make something!","Hi! This is Abhigyan","Let's make something remarkable.","How are you?","Let's make something worth watching.","I am open to work","Let's make something a little crazy.","Let's make something that matters.","Mail me!","Let's make something unexpected.","Let's make something unforgettable.","Let's make something the internet remembers."];
+  var a=document.querySelector(".c-anchor"),b=null,t1,t2,n=0,ask="",lines=["Let's make something!","Hi! This is Abhigyan","Let's make something remarkable.","Let's make something meaningful.","How are you?","Let's make something unexpected.","Let's make something impactful.","Let's make something worth watching.","I am open to work","Let's make something that matters.","Let's make something unforgettable.","Let's make something useful.","Let's make something extraordinary.","Let's make something worth building.","Mail me!","Let's make something a little crazy.","Let's make something memorable.","Let's make something timeless.","Let's make something worth remembering.","Let's make something beyond ordinary.","Let's make something the internet remembers."];
   function bubble(text,box){
     var s=document.createElement("div");s.className="c-say";s.setAttribute("aria-hidden","true");
     text.split(" ").forEach(function(w,i,l){var e=document.createElement("b");e.textContent=w+(i<l.length-1?" ":"");e.style.animationDelay=(.15+i*.14)+"s";s.appendChild(e)});
@@ -678,17 +711,44 @@ if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.len
   if(window.IntersectionObserver)new IntersectionObserver(function(e){if(e[e.length-1].intersectionRatio>=.6){if(!t2)t2=setTimeout(say,500)}else stop()},{threshold:[0,.6]}).observe(a);
   // Services: a card opens and closes. A link to Contact resets the email link, or gives it a subject if it has data-ask
   document.querySelectorAll(".sv-t button").forEach(function(t){t.addEventListener("click",function(){var o=t.getAttribute("aria-expanded")!=="true";t.setAttribute("aria-expanded",o);t.closest(".sv-card").classList.toggle("sv-open",o)})});
-  var mail=document.querySelector('.contact a[href^="mailto:"]'),to=mail.href;
+  var mail=document.querySelector('.contact a[href^="mailto:"]'),to=mail.href,note="";
   document.querySelectorAll('a[href="#contact"]').forEach(function(l){l.addEventListener("click",function(){
     about(l.dataset.ask);
   })});
-  function about(s,note){
+  function about(s,more){note=s||"";
     ask=s?s+"? Mail me!":"";
-    mail.href=s==null?to:to+"?subject="+encodeURIComponent(s?"Project inquiry: "+s:"Project inquiry")+(s?"&body="+encodeURIComponent("Hi Abhigyan,\n\nI'd like to discuss a project.\n"+note+"\n\n"):"");
+    mail.href=s==null?to:to+"?subject="+encodeURIComponent(s?"Project inquiry: "+s:"Project inquiry")+(s?"&body="+encodeURIComponent("Hi Abhigyan,\n\nI'd like to discuss a project.\n"+more+"\n\n"):"");
   }
   // "Discuss a Similar Project" on a case study page opens /?project=<slug>#contact; only projects on this page count
   var from=new URLSearchParams(location.search).get("project"),pl=from&&[].filter.call(document.querySelectorAll(".pj .pj-act a"),function(x){return x.getAttribute("href")==="work/"+from+"/"})[0];
   if(pl){var nm=pl.closest("article").querySelector(".pj-name").textContent;about("Something like "+nm,"Similar to: "+nm)}
+  // Start a Project: the inquiry is downloaded when someone reaches for the button; if that fails, the button opens an email
+  var go=document.querySelector("[data-inquiry]"),part=null;
+  function load(){return part||(part=import(go.dataset.inquiry).catch(function(e){part=null;throw e}))}
+  ["pointerenter","touchstart","focus"].forEach(function(k){go.addEventListener(k,function(){load().catch(function(){})},{once:true,passive:true})});
+  go.addEventListener("click",function(){
+    tell("Start a Project clicked");if(go.hasAttribute("aria-busy"))return;go.setAttribute("aria-busy","true");
+    load().then(function(m){return m.open({from:go,css:go.dataset.css,mail:to,note:note?note+".":""})}).catch(function(){location.href=mail.href}).then(function(){go.removeAttribute("aria-busy")});
+  });
+  function tell(){document.dispatchEvent(new CustomEvent("track",{detail:[].slice.call(arguments)}))}
+  // Copy email: says so for two seconds; if the browser refuses, the address is selected instead
+  var cp=document.querySelector(".c-copy"),ct=0;
+  cp.addEventListener("click",function(){
+    var say=function(t){cp.firstChild.textContent=document.querySelector(".c-live").textContent=t;clearTimeout(ct);ct=setTimeout(function(){cp.firstChild.textContent="Copy";document.querySelector(".c-live").textContent=""},2000)};
+    (navigator.clipboard?navigator.clipboard.writeText(to.slice(7)):Promise.reject()).then(function(){say("Copied!");tell("Email copied")},function(){
+      var s=getSelection(),ok=false;s.selectAllChildren(mail);try{ok=document.execCommand("copy")}catch(e){} // the older way
+      if(ok){s.removeAllRanges();say("Copied!");tell("Email copied")}else say("Selected");
+    });
+  });
+  // the availability line comes from the hero, and the year from the calendar
+  var st=document.querySelector(".hero .h-status"),cs=document.querySelector(".c-go .h-status");cs.textContent=st.textContent;cs.dataset.available=st.dataset.available;
+  // recent work: links to the case studies shown on this page; nothing there, nothing here
+  var cw=document.querySelector(".c-work");
+  [].forEach.call(document.querySelectorAll("#projects article,#videos article"),function(c){
+    var n=c.querySelector(".pj-name,.vd-name"),l=c.querySelector('a[href*="work/"]');if(!n||!l||cw.children.length>3)return;
+    var a=document.createElement("a");a.href=l.getAttribute("href");a.textContent=n.textContent;cw.append(cw.children.length?" · ":"Recent work: ",a);
+  });
+  document.querySelector("[data-year]").textContent=new Date().getFullYear();
   // Projects: category buttons (made only when there are enough projects). Cards fade, then glide to their new places.
   var grid=document.querySelector(".pj-grid"),fb=document.querySelectorAll(".pj-filter button"),calm=matchMedia("(prefers-reduced-motion: reduce)").matches,turn=0;
   fb.forEach(function(x){x.addEventListener("click",function(){
@@ -932,5 +992,6 @@ __3d.start.then(function(){
 });
 </script>
 <script type="module">__3d.start.then(function(){if(!document.documentElement.classList.contains("gl"))document.documentElement.classList.add("no-gl")})</script>
+<script type="module" src="/assets/js/track.js?v=ad67fb70"></script>
 </body>
 </html>

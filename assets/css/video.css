@@ -1,0 +1,56 @@
+/* Video section and video case studies. Fonts, colours and hairlines come from the page (index.html or case.css). */
+
+/* player: keeps the video's own shape (--r) */
+.vp{position:relative;display:block;aspect-ratio:var(--r);overflow:hidden;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:#000;transition:border-color .4s;color:#f1eedf;container-type:inline-size}
+.vp>img,.vp-v,.vp-clip{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vp>img{object-fit:cover;transition:opacity .35s}.vp-v{object-fit:contain;opacity:0;transition:opacity .35s}iframe.vp-v,.vp.on .vp-v{opacity:1}
+.vp-clip{object-fit:cover;opacity:0;transition:opacity .25s;pointer-events:none}
+.vp-go{all:unset;box-sizing:border-box;position:absolute;inset:0;display:flex;align-items:flex-end;gap:.9rem;padding:.9rem;cursor:pointer}.vp-go[hidden]{display:none}
+.vp-go svg{width:3.2rem;height:3.2rem;padding:.85rem .75rem .85rem .95rem;box-sizing:border-box;border:1px solid rgba(246,243,230,.5);border-radius:50%;background:rgba(30,36,28,.72);fill:#f1eedf;transition:transform .45s var(--ease),background .3s,border-color .3s}
+.vp-go span{font:700 1rem/3.2rem var(--ui);text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.vp-go:focus-visible{outline:2px solid var(--mint);outline-offset:-4px;border-radius:8px}
+.vp.wait::after{content:"";position:absolute;left:50%;top:50%;width:2.4rem;height:2.4rem;margin:-1.2rem;border:2px solid rgba(255,255,255,.25);border-top-color:#f1eedf;border-radius:50%;animation:vp-spin .8s linear infinite;pointer-events:none}
+@keyframes vp-spin{to{transform:rotate(1turn)}}
+.vp-bar{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:0 .15rem;padding:0 .55rem .3rem;background:rgba(20,24,21,.82);transition:opacity .3s}
+.vp.idle{cursor:none}.vp.idle .vp-bar{opacity:0;pointer-events:none}
+.vp-bar button{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;cursor:pointer;border-radius:50%}.vp-bar button[hidden]{display:none}
+.vp-bar button:focus-visible,.vp-bar input:focus-visible{outline:2px solid var(--mint);outline-offset:-3px}
+.vp-bar svg{width:1.35rem;height:1.35rem;fill:currentColor}.vp-bar .s{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.vp-bar [data-c=cc][aria-pressed=false]{opacity:.5}.vp-bar [data-c=full]{margin-left:auto}.vp-bar [data-c=cc]:not([hidden]){margin-left:auto}.vp-bar [data-c=cc]:not([hidden])+button{margin-left:0}
+.vp-time{font:700 .78rem/1 var(--ui);font-variant-numeric:tabular-nums;margin:0 .35rem 0 .1rem;white-space:nowrap}
+.vp-bar input{appearance:none;-webkit-appearance:none;height:1.5rem;margin:0;background:transparent;cursor:pointer;--p:0%}
+.vp-seek{flex:1 0 100%;width:100%}.vp-vol{width:4.5rem}
+.vp-bar input::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(to right,#e8cfa8 var(--p),rgba(255,255,255,.28) var(--p))}
+.vp-bar input::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(to right,#e8cfa8 var(--p),rgba(255,255,255,.28) var(--p))}
+.vp-bar input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4.5px;border-radius:50%;background:#f1eedf}
+.vp-bar input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#f1eedf}
+.vp-err{position:absolute;inset:0;z-index:1;display:grid;place-content:center;padding:1rem;text-align:center;background:rgba(20,24,21,.92);font:600 .92rem/1.6 var(--ui)}.vp-err a{color:var(--mint)}
+.vp:fullscreen{border:0;border-radius:0;aspect-ratio:auto}
+@container (max-width:21rem){.vp-vol{display:none}}@media(hover:none){.vp-vol{display:none}}
+@container (max-width:17.5rem){.vp-time{font-size:.7rem;margin:0}.vp-bar{gap:0;padding-inline:.35rem}.vp-bar button{width:2.3rem}}@container (max-width:14rem){.vp-bar button{width:2.1rem}}
+@media(hover:hover){.vp:hover{border-color:rgba(255,255,255,.45)}.vp-go:hover svg{transform:scale(1.08);background:rgba(30,36,28,.9);border-color:#f6f3e6}}
+
+/* gallery: cards share a row by their shapes, so pictures in one row end at the same height */
+.vd-reel{margin-top:clamp(2rem,5vh,3rem)}
+.vd-grid{display:flex;flex-wrap:wrap;gap:2.4rem clamp(1.5rem,3vw,2.8rem);margin-top:clamp(2rem,5vh,3rem);align-content:flex-start;--h:15rem}.vd-grid.mixed{--h:20rem}
+.vd-card{flex:var(--r) 1 calc(var(--r)*var(--h));max-width:calc(var(--r)*32rem);min-width:0}.vd-card[hidden]{display:none}
+.vd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.1rem;margin-top:1rem;font:700 .8rem/1.4 var(--ui);color:rgba(255,255,255,.76)}
+.vd-name{font:800 clamp(1.35rem,1.9vw,1.85rem)/1.15 var(--ui);letter-spacing:-.015em;color:#f3f2ea;margin:.45rem 0 .35rem}
+.vd-sum{font:600 .96rem/1.6 var(--ui);color:rgba(255,255,255,.8);max-width:34rem}
+.vd-tags{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;margin-top:.35rem;font:700 .84rem/1.6 var(--ui);color:#e8cfa8}
+.vd-act{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;margin-top:.85rem}.sv-link i.fw{transition:transform .35s var(--ease)}@media(hover:hover){.sv-link:hover i.fw{transform:translateX(3px)}}
+.vd-filter{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:2.2rem}.vd-filter+.vd-grid{margin-top:1.6rem}
+.vd-filter button{min-height:2.5rem;padding:0;border:0;border-bottom:1px solid transparent;background:none;color:rgba(255,255,255,.66);font:700 .88rem/1 var(--ui);cursor:pointer;transition:color .3s,border-color .3s}.vd-filter button:hover{color:#fff}.vd-filter [aria-pressed=true]{color:#f3f2ea;border-color:#e8cfa8}
+.vd-tech{display:flex;flex-wrap:wrap;align-items:baseline;gap:.7rem 2.6rem;margin-top:clamp(1.8rem,4.5vh,2.6rem)}
+.serv .vd-tech h3{font:500 clamp(1.5rem,2.2vw,2.1rem)/1.1 var(--cormo);letter-spacing:0;color:#fff}
+.vd-tech ul,.vd-tools{display:flex;flex-wrap:wrap;gap:.2rem 1.8rem;margin:0;padding:0;list-style:none;font:700 .92rem/1.5 var(--ui);color:#e9e8df}
+.vd-tech button{all:unset;cursor:pointer;padding:.55rem 0;transition:color .3s}.vd-tech small{font-size:.8rem;color:#e8cfa8;margin-left:.3rem;white-space:nowrap}.vd-tech button:hover{color:#fff}.vd-tech button:hover small{text-decoration:underline;text-underline-offset:.3em}.vd-tech button:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:2px}
+
+/* case study. The player grows to at most about one and a half times the file's own width, so small files stay sharp. */
+.vd-main{margin-top:clamp(2rem,5vh,3.2rem)}.vd-main .vp{width:min(100%,calc(var(--w)*1.6),calc(82svh*var(--r)))}
+.vd-desc{margin-top:1.6rem}.vd-links{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;margin-top:-.6rem;padding-bottom:2.2rem}
+.vd-rel{display:flex;flex-wrap:wrap;gap:1.6rem}.vd-rel a{flex:0 1 calc(var(--r)*11rem);text-decoration:none}.vd-rel img{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.16);border-radius:8px;transition:border-color .3s}.vd-rel a:hover img{border-color:rgba(255,255,255,.5)}.vd-rel b{display:block;margin-top:.6rem;font:800 1.05rem/1.35 var(--ui);color:#f3f2ea}.vd-rel span{font-size:.88rem}
+@media(max-width:1000px){.vd-grid{--h:10rem}}
+@media(max-width:699.98px){.vd-grid{--h:12rem}.vd-grid.mixed{--h:17rem}.vd-tech ul{gap:0 1.5rem}}
+
+@media(prefers-reduced-motion:reduce){.vp,.vp *,.vd *{transition:none!important}.vp.wait::after{animation-duration:2.4s}}

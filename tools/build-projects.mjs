@@ -1,13 +1,15 @@
-// Turns data/projects.mjs into pages. Run after every change to the data:  node tools/build-projects.mjs
-// Writes: the projects section of index.html (between its two markers), work/<slug>/index.html, sitemap.xml
+// Turns data/projects.mjs and data/videos.mjs into pages. Run after every change to the data:  node tools/build-projects.mjs
+// Writes: the projects and videos sections of index.html (between their markers), work/<slug>/, work/video/<slug>/, sitemap.xml
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
+import { buildVideos } from './videos.mjs';
 
 // Both arguments are only for testing with made-up data: node build-projects.mjs <data file> <site folder>
 const root = resolve(process.argv[3] || resolve(import.meta.dirname, '..'));
 const { projects } = await import(pathToFileURL(resolve(process.argv[2] || resolve(root, 'data/projects.mjs'))).href);
+const videoData = await import(pathToFileURL(resolve(root, 'data/videos.mjs')).href);
 
 const SITE = 'https://techabhigyan.vercel.app';
 const FILTERS_FROM = 4; // category filters appear once there are this many projects
@@ -153,6 +155,57 @@ const home = read('index.html');
 const fonts = (home.match(/^@font-face\{.*$/gm) || []).join('\n');
 const github = (home.match(/<a class="cta gh".*?<\/a>/) || [''])[0];
 
+// The page around every case study, development and video
+const page = (o) => {
+  return `<!DOCTYPE html>
+<!-- Made by tools/build-projects.mjs from ${o.from}. Edit those, not this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(o.title)}</title>
+<meta name="description" content="${esc(o.description)}">
+<link rel="canonical" href="${o.url}">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="author" content="Abhigyan Das">
+<meta name="theme-color" content="#1f2321">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abhigyan Das">
+<meta property="og:title" content="${esc(o.title)}">
+<meta property="og:description" content="${esc(o.summary)}">
+<meta property="og:url" content="${o.url}">
+<meta property="og:image" content="${o.image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(o.imageAlt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(o.title)}">
+<meta name="twitter:description" content="${esc(o.summary)}">
+<meta name="twitter:image" content="${o.image}">
+${o.ld ? `<script type="application/ld+json">${JSON.stringify(o.ld).replace(/</g, '\\u003c')}</script>\n` : ''}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+${fonts}
+</style>
+<link rel="stylesheet" href="/assets/css/case.css?v=${hash('assets/css/case.css')}">
+<script type="module" src="/assets/js/case.js?v=${hash('assets/js/case.js')}"></script>${o.head || ''}
+<script type="module" src="/assets/js/track.js?v=${hash('assets/js/track.js')}"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="cta back" href="${o.back[0]}" data-back aria-label="${o.back[2]}"><span aria-hidden="true">←</span> ${o.back[1]}</a>${github}<a class="cta" href="/#contact">Contact</a></header>
+<main id="main">
+${o.main}
+</main>
+<footer class="cs-foot">© 2026 Abhigyan</footer>
+<div id="grain" aria-hidden="true"></div>
+</body>
+</html>
+`;
+};
+
 const ProjectCaseStudy = (p) => {
   const url = `${SITE}/work/${p.slug}`, title = `${p.name} Case Study | Abhigyan Das`;
   const img = SITE + (p.shareImage ? `/assets/projects/${p.slug}/${p.shareImage}` : '/assets/images/share-card.jpg');
@@ -177,47 +230,9 @@ const ProjectCaseStudy = (p) => {
     ['Project Links', links.length && `<ul class="cs-links">${each(links, ([k, u]) => `<li><a class="sv-link" href="${esc(u)}" ${out}>${k} ${ARROW}</a></li>`)}</ul>`],
   ].filter((s) => s[1]);
   const ld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.name, description: p.summary, url: p.liveUrl || url, applicationCategory: p.type, operatingSystem: 'Web', mainEntityOfPage: url, image: img, contributor: { '@type': 'Person', name: 'Abhigyan Das', url: SITE + '/' } };
-  return `<!DOCTYPE html>
-<!-- Made by tools/build-projects.mjs from data/projects.mjs. Edit those, not this file. -->
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(p.name)} case study: ${esc(p.summary)}">
-<link rel="canonical" href="${url}">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png">
-<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<meta name="author" content="Abhigyan Das">
-<meta name="theme-color" content="#1f2321">
-<meta name="color-scheme" content="dark">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Abhigyan Das">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(p.summary)}">
-<meta property="og:url" content="${url}">
-<meta property="og:image" content="${img}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(p.shareImage && p.cover ? p.cover.alt : 'Abhigyan Das')}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(p.summary)}">
-<meta name="twitter:image" content="${img}">
-<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<style>
-${fonts}
-</style>
-<link rel="stylesheet" href="/assets/css/case.css?v=${hash('assets/css/case.css')}">
-<script type="module" src="/assets/js/case.js?v=${hash('assets/js/case.js')}"></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav"><a class="cta back" href="/#projects" data-back aria-label="Back to all projects"><span aria-hidden="true">←</span> All Projects</a>${github}<a class="cta" href="/#contact">Contact</a></header>
-<main id="main">
-  <header class="cs-hero">
+  return page({
+    from: 'data/projects.mjs', url, title, description: `${p.name} case study: ${p.summary}`, summary: p.summary, image: img, imageAlt: p.shareImage && p.cover ? p.cover.alt : 'Abhigyan Das', ld, back: ['/#projects', 'All Projects', 'Back to all projects'],
+    main: `  <header class="cs-hero">
     <p class="sv-label">${p.categories.map(esc).join(' · ')}</p>
     <h1>${esc(p.name)}</h1>
     <p class="cs-sum">${esc(p.summary)}</p>
@@ -230,26 +245,27 @@ ${each(parts, ([h, html, wide]) => `  <section class="cs${wide ? ' wide' : ''}">
     <h2>${h}</h2>
     <div class="cs-b">${html}</div>
   </section>
-`)}  ${ProjectNavigation(p)}
-</main>
-<footer class="cs-foot">© 2026 Abhigyan</footer>
-<div id="grain" aria-hidden="true"></div>
-</body>
-</html>
-`;
+`)}  ${ProjectNavigation(p)}`,
+  });
 };
 
 // ---------- write
-const a = '<!-- projects:start -->', b = '<!-- projects:end -->', i = home.indexOf(a), j = home.indexOf(b);
-if (i < 0 || j < i) throw new Error('index.html has lost its projects:start / projects:end markers');
-writeFileSync(resolve(root, 'index.html'), home.slice(0, i + a.length) + '\n' + section() + '\n' + home.slice(j));
-for (const p of projects) {
-  mkdirSync(resolve(root, 'work', p.slug), { recursive: true });
-  writeFileSync(resolve(root, 'work', p.slug, 'index.html'), ProjectCaseStudy(p));
-}
+const video = buildVideos(videoData, { esc, each, key, two, hash, root, out, ARROW, SITE, page });
+const between = (text, name, html) => {
+  const a = `<!-- ${name}:start -->`, b = `<!-- ${name}:end -->`, i = text.indexOf(a), j = text.indexOf(b);
+  if (i < 0 || j < i) throw new Error(`index.html has lost its ${name}:start / ${name}:end markers`);
+  return text.slice(0, i + a.length) + '\n' + html + '\n' + text.slice(j);
+};
+const save = (path, html) => { mkdirSync(resolve(root, path), { recursive: true }); writeFileSync(resolve(root, path, 'index.html'), html); };
+// files the homepage links by hand: a new version number when they change, so browsers fetch them again
+const fresh = (t) => t.replace(/(assets\/(?:css|js)\/(?:inquiry|track)\.\w+)\?v=\w*/g, (m, f) => `${f}?v=${hash(f)}`);
+writeFileSync(resolve(root, 'index.html'), fresh(between(between(home, 'projects', section()), 'videos', video.section)));
+for (const p of projects) save(`work/${p.slug}`, ProjectCaseStudy(p));
+for (const v of video.pages) save(`work/video/${v.slug}`, v.html);
+const urls = [...projects.map((p) => `/work/${p.slug}`), ...video.pages.map((v) => `/work/video/${v.slug}`)];
 writeFileSync(resolve(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${SITE}/</loc></url>
-${each(projects, (p) => `  <url><loc>${SITE}/work/${p.slug}</loc></url>\n`)}</urlset>
+${each(urls, (u) => `  <url><loc>${SITE}${u}</loc></url>\n`)}</urlset>
 `);
-console.log(`Built ${projects.length} project${projects.length === 1 ? '' : 's'}: ${projects.map((p) => '/work/' + p.slug).join(', ')}`);
+console.log(`Built ${urls.join(', ')}`);

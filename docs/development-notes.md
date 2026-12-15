@@ -77,3 +77,25 @@ Hero redesign (frame, "+" corners, "Abhigyan Das" headline, extra lights) → `b
 - **Discuss a Similar Project** opens `/?project=<slug>#contact`; the contact script only accepts projects present on the page.
 - **Planora:** role, problem, solution, challenges, results, lessons, future and duration are left out, so those sections are hidden. Add the field to the data to show one. Screenshots are the live app with sample tasks.
 - **Rollback:** `backups/index.v34-pre-projects-system.html`, `development-notes.v34-…`, `sitemap.v34-…`; then remove `data/`, `tools/`, `work/`, `assets/css/`, `assets/js/`, `assets/projects/` and the last block of `.vercelignore`.
+
+## Video section and video case studies (approved, not live yet)
+- **Source of truth:** `data/videos.mjs` (types at the top). `node tools/build-projects.mjs` also writes the `#videos` section (between its two markers in `index.html`) and `work/video/<slug>/index.html`. Components live in `tools/videos.mjs`, the player in `assets/js/video.js`, the styles in `assets/css/video.css`. The development pages do not load either file.
+- **Add a video:** an H.264 MP4 in `assets/videos/` (not HEVC, which some browsers cannot play; index at the front of the file), `poster.webp` at the video's own size in `assets/projects/<slug>/`, optionally a silent clip of a few seconds for `preview`, then an object in the data. `width` and `height` decide the shape on the page.
+- **Hidden until there is something real to show:** showreel (`showreel` is null), category filters (from 4 videos, `FILTERS_FROM`), and editing tools (`software`). They were tested with temporary clips outside the project.
+- **Loading:** no video is requested until hover (the silent clip; mouse only, never with reduced motion) or a click. One video plays at a time; leaving the screen pauses it; stopping frees it and keeps the place. YouTube (no-cookie) and Vimeo load only after a click.
+- **Sources:** `patisserie` uses `promo-h264.mp4`, made from `promo.mp4`. The Works rows still use `music.mp4` and `promo.mp4` (HEVC).
+- **Case studies have two parts only:** title, video, description, details and checked links (`links`); then related videos and navigation. The template in `tools/videos.mjs` gives every video the same page.
+- **Previewing:** use a local server that supports byte ranges, or seeking will not work (`python -m http.server` does not).
+- **Rollback:** restore `index.html`, `sitemap.xml`, `tools/build-projects.mjs` and this file from the `v39-pre-video` copies in `backups/`; remove `data/videos.mjs`, `tools/videos.mjs`, `assets/css/video.css`, `assets/js/video.js`, `assets/projects/rooh/`, `assets/projects/patisserie/`, `work/video/`, and `promo-h264.mp4`, `rooh-preview.mp4`, `patisserie-preview.mp4` in `assets/videos/`.
+- **Services** now has three cards (Photography removed): three columns from 900px, one row per card from 700px, stacked on phones. **Undo this step only:** copy everything in `backups/v40-pre-video-trim/` back over the project.
+
+## Contact and project inquiry (approved, not live yet; local email test delivered 2026-12-15, Vercel still needs the settings)
+- **Start a Project** downloads `assets/js/inquiry.js` and `assets/css/inquiry.css` on first use and opens a four-step drawer on the left, so the ape stays visible. If that download fails, the button opens an email instead.
+- **Sending:** the form posts to `api/inquiry.mjs`, a Vercel Function that checks everything again and emails it through Resend (plain `fetch`, no package). The service, budget and timeline lists are in both files: change both. Nothing is stored or logged.
+- **Protection:** same-site requests only, size limit, hidden trap field, three-second minimum, five inquiries per visitor in ten minutes, and repeats sent once. The visitor limit lives in each server instance's memory, so it stops bursts, not a determined attacker.
+- **Settings:** `.env.example` lists them. Locally they go in `.env.local` (ignored by Git), online in Vercel > Settings > Environment Variables, then redeploy. Without them the form shows its error and offers an email link.
+- **Preview:** `node tools/serve.mjs` serves the site on http://localhost:8765 and runs the inquiry address.
+- **Ape phrases:** the `lines` list in `index.html`. The availability line under Contact is copied from the hero's, and "Recent work" from the projects and videos on the page.
+- **Events:** `assets/js/track.js` names them. No analytics service is connected, so nothing is sent. Open the site with `?events` to see them in the console. It must never receive anything a visitor types.
+- **Version numbers:** rerun `node tools/build-projects.mjs` after changing `inquiry` or `track` files.
+- **Rollback:** copy `backups/v41-pre-contact/` back over the project; remove `api/`, `.env.example`, `tools/serve.mjs`, `assets/js/inquiry.js`, `assets/js/track.js` and `assets/css/inquiry.css`.

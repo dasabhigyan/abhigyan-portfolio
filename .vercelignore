@@ -13,3 +13,4 @@
 # Only used on this computer to make the project pages
 /data
 /tools
+/.env.example
