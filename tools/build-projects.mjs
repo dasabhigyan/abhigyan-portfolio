@@ -1,10 +1,12 @@
 // Turns data/projects.mjs and data/videos.mjs into pages. Run after every change to the data:  node tools/build-projects.mjs
-// Writes: the projects and videos sections of index.html (between their markers), work/<slug>/, work/video/<slug>/, sitemap.xml
+// Writes: the projects, videos, résumé buttons and profile links of index.html (between their markers), work/<slug>/, work/video/<slug>/, sitemap.xml
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { buildVideos } from './videos.mjs';
+import { resume } from '../data/resume.mjs';
+import { profiles, shown } from '../data/profiles.mjs';
 
 // Both arguments are only for testing with made-up data: node build-projects.mjs <data file> <site folder>
 const root = resolve(process.argv[3] || resolve(import.meta.dirname, '..'));
@@ -258,8 +260,19 @@ const between = (text, name, html) => {
 };
 const save = (path, html) => { mkdirSync(resolve(root, path), { recursive: true }); writeFileSync(resolve(root, path, 'index.html'), html); };
 // files the homepage links by hand: a new version number when they change, so browsers fetch them again
-const fresh = (t) => t.replace(/(assets\/(?:css|js)\/(?:inquiry|track)\.\w+)\?v=\w*/g, (m, f) => `${f}?v=${hash(f)}`);
-writeFileSync(resolve(root, 'index.html'), fresh(between(between(home, 'projects', section()), 'videos', video.section)));
+const fresh = (t) => t.replace(/(assets\/(?:css|js)\/(?:inquiry|track|resume)\.\w+)\?v=\w*/g, (m, f) => `${f}?v=${hash(f)}`);
+// ----- résumé buttons and profile links (data/resume.mjs, data/profiles.mjs)
+const RES = `assets/resume/${resume.file}`, SHOT = 'assets/resume/preview.png', stamp = (f) => `/${f}?v=${hash(f)}`;
+const actions = `<div class="r-act"><a class="btn btn--main" href="${stamp(RES)}" target="_blank" rel="noopener" data-resume="/assets/js/resume.js?v=" data-css="/assets/css/resume.css?v=" data-name="${resume.file}" data-picture="${stamp(SHOT)}">View Résumé <i aria-hidden="true">↗</i></a><a class="btn" href="${stamp(RES)}" download="${resume.file}">Download Résumé <i aria-hidden="true">↓</i></a></div>`;
+const profile = (p, inner, more = '') => `<a href="${esc(p.url)}" ${out}${more}>${inner}</a>`;
+const elsewhere = `\n      <div class="r-grp">Find Me Elsewhere.</div>\n      <div class="r-item"><ul class="r-prof">${shown.map((p) => `<li>${profile(p, `${p.icon ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p.icon}"/></svg>` : ''}${esc(p.name)} <i aria-hidden="true">↗</i>`, ` aria-label="${esc(p.name)} (opens in a new tab)" title="${esc(p.url.replace(/^https:\/\/(www\.)?|\/$/g, ''))}"`)}</li>`).join('')}</ul></div>\n      `;
+const contact = `<span>${shown.filter((p) => p.contact).sort((a, b) => a.contact - b.contact).map((p) => profile(p, esc(p.name))).join(' · ')}</span>`;
+let page1 = between(between(home, 'projects', section()), 'videos', video.section);
+page1 = between(between(between(page1, 'resume-act', actions), 'profiles', elsewhere), 'contact-profiles', contact);
+// single links elsewhere on the page, marked data-profile="id", and the list search engines read
+page1 = page1.replace(/data-profile="(\w+)" href="[^"]*"/g, (m, id) => `data-profile="${id}" href="${esc(profiles.find((p) => p.id === id).url)}"`)
+  .replace(/"sameAs":\[[^\]]*\]/, `"sameAs":${JSON.stringify(shown.filter((p) => p.contact).sort((a, b) => a.contact - b.contact).map((p) => p.url))}`);
+writeFileSync(resolve(root, 'index.html'), fresh(page1));
 for (const p of projects) save(`work/${p.slug}`, ProjectCaseStudy(p));
 for (const v of video.pages) save(`work/video/${v.slug}`, v.html);
 const urls = [...projects.map((p) => `/work/${p.slug}`), ...video.pages.map((v) => `/work/video/${v.slug}`)];

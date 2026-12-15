@@ -22,8 +22,9 @@ document.addEventListener('click', (e) => {
   if (a.matches('.hero a[href="#work"]')) send('Hero work CTA clicked');
   else if (a.matches('.hero a[href="#contact"]')) send('Hero contact CTA clicked');
   else if (a.matches('.sv-card a')) send('Service related work clicked');
+  else if (a.matches('a[download$="Resume.pdf"]')) send('Résumé downloaded');
   else if (a.protocol === 'mailto:') send('Email clicked');
-  else if (a.matches('.contact__lines a, .nav .gh') && SOCIAL[a.hostname]) send('Social profile clicked', { network: SOCIAL[a.hostname] });
+  else if (a.matches('.contact__lines a, .r-prof a, .nav .gh') && SOCIAL[a.hostname]) send('Social profile clicked', { network: SOCIAL[a.hostname] });
 }, true);
 
 const page = /^\/work\/(video\/)?([a-z0-9-]+)\/?$/.exec(location.pathname);
