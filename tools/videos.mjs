@@ -57,12 +57,6 @@ export const buildVideos = ({ videos: list, showreel }, h) => {
 
   const FeaturedShowreel = () => (showreel ? `\n  <div class="vd-reel">${VideoPlayer('showreel', showreel.title, showreel.video, { label: 'Watch Showreel' })}</div>` : '');
 
-  // Each technique plays the moment that shows it
-  const Techniques = () => {
-    const t = videos.flatMap((p) => (p.techniques || []).map((m) => ({ ...m, p })));
-    return t.length ? `\n  <div class="vd-tech"><h3>See it in the work</h3><ul>${each(t, (m) => `<li><button type="button" data-at="${m.p.slug}@${m.at}" aria-label="${esc(m.title)}: play ${esc(m.p.title)} from ${clock(m.at)}">${esc(m.title)} <small>${esc(m.p.title)} ${clock(m.at)}</small></button></li>`)}</ul></div>` : '';
-  };
-
   const EditingTools = (tools) => `<ul class="vd-tools">${each(tools, (t) => `<li>${esc(t)}</li>`)}</ul>`;
   const assets = `<link rel="stylesheet" href="/assets/css/video.css?v=${hash('assets/css/video.css')}">`;
   const script = `<script type="module" src="/assets/js/video.js?v=${hash('assets/js/video.js')}"></script>`;
@@ -77,7 +71,7 @@ export const buildVideos = ({ videos: list, showreel }, h) => {
     <p class="sv-intro">Turning raw footage into compelling visual stories through creative editing, motion and sound.</p>
   </header>${FeaturedShowreel()}${VideoFilters()}
   <div class="vd-grid${tall ? ' mixed' : ''}">${each(videos, (p) => VideoProjectCard(p, videos.indexOf(p) + 1))}
-  </div>${Techniques()}${tools.length ? `\n  <div class="vd-tech"><h3>Editing tools</h3>${EditingTools(tools)}</div>` : ''}
+  </div>${tools.length ? `\n  <div class="vd-tech"><h3>Editing tools</h3>${EditingTools(tools)}</div>` : ''}
 </section>
 ${script}`;
   };

@@ -16,10 +16,6 @@
  * @property {string} [preview]             Silent clip of a few seconds for hover, about 100 KB
  * @property {string} [captions]            .vtt file
  *
- * @typedef {Object} Moment                 A point in the video. A click plays from there.
- * @property {string} title
- * @property {number} at                    Seconds
- *
  * @typedef {Object} VideoProject
  * @property {number} id
  * @property {string} slug
@@ -36,7 +32,6 @@
  * @property {string} [shareImage]
  * @property {boolean} [caseStudy]          true makes /work/video/<slug>: title, video, description, details, links, related videos
  * @property {{label:string, url:string}[]} [links]   Checked links, shown under the details on the case study
- * @property {Moment[]} [techniques]        Shown on the homepage, each linked to its example
  * @property {string[]} [related]           Slugs; left out = the other videos
  */
 
@@ -68,11 +63,6 @@ export const videos = [
     },
     shareImage: 'share.jpg',
     caseStudy: true,
-    techniques: [
-      { title: 'Visual storytelling', at: 3.9 },
-      { title: 'On-screen titles', at: 12.6 },
-      { title: 'Creative transitions', at: 28 },
-    ],
   },
   {
     id: 2,
@@ -96,6 +86,5 @@ export const videos = [
     shareImage: 'share.jpg',
     caseStudy: true,
     links: [{ label: 'View Store', url: 'https://share.google/7mn0N8THlj7eMAPiX' }],
-    techniques: [{ title: 'Short-form pacing', at: 8.9 }],
   },
 ];

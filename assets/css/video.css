@@ -37,20 +37,21 @@
 .vd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.1rem;margin-top:1rem;font:700 .8rem/1.4 var(--ui);color:rgba(255,255,255,.76)}
 .vd-name{font:800 clamp(1.35rem,1.9vw,1.85rem)/1.15 var(--ui);letter-spacing:-.015em;color:#f3f2ea;margin:.45rem 0 .35rem}
 .vd-sum{font:600 .96rem/1.6 var(--ui);color:rgba(255,255,255,.8);max-width:34rem}
+/* side by side, the links end on one line */
+@media(min-width:700px){.vd-card{display:flex;flex-direction:column}.vd-card .vd-act{margin-top:auto;padding-top:.85rem}}
 .vd-tags{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;margin-top:.35rem;font:700 .84rem/1.6 var(--ui);color:#e8cfa8}
 .vd-act{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;margin-top:.85rem}.sv-link i.fw{transition:transform .35s var(--ease)}@media(hover:hover){.sv-link:hover i.fw{transform:translateX(3px)}}
 .vd-filter{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:2.2rem}.vd-filter+.vd-grid{margin-top:1.6rem}
 .vd-filter button{min-height:2.5rem;padding:0;border:0;border-bottom:1px solid transparent;background:none;color:rgba(255,255,255,.66);font:700 .88rem/1 var(--ui);cursor:pointer;transition:color .3s,border-color .3s}.vd-filter button:hover{color:#fff}.vd-filter [aria-pressed=true]{color:#f3f2ea;border-color:#e8cfa8}
 .vd-tech{display:flex;flex-wrap:wrap;align-items:baseline;gap:.7rem 2.6rem;margin-top:clamp(1.8rem,4.5vh,2.6rem)}
 .serv .vd-tech h3{font:500 clamp(1.5rem,2.2vw,2.1rem)/1.1 var(--cormo);letter-spacing:0;color:#fff}
-.vd-tech ul,.vd-tools{display:flex;flex-wrap:wrap;gap:.2rem 1.8rem;margin:0;padding:0;list-style:none;font:700 .92rem/1.5 var(--ui);color:#e9e8df}
-.vd-tech button{all:unset;cursor:pointer;padding:.55rem 0;transition:color .3s}.vd-tech small{font-size:.8rem;color:#e8cfa8;margin-left:.3rem;white-space:nowrap}.vd-tech button:hover{color:#fff}.vd-tech button:hover small{text-decoration:underline;text-underline-offset:.3em}.vd-tech button:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:2px}
+.vd-tools{display:flex;flex-wrap:wrap;gap:.2rem 1.8rem;margin:0;padding:0;list-style:none;font:700 .92rem/1.5 var(--ui);color:#e9e8df}
 
 /* case study. The player grows to at most about one and a half times the file's own width, so small files stay sharp. */
 .vd-main{margin-top:clamp(2rem,5vh,3.2rem)}.vd-main .vp{width:min(100%,calc(var(--w)*1.6),calc(82svh*var(--r)))}
 .vd-desc{margin-top:1.6rem}.vd-links{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;margin-top:-.6rem;padding-bottom:2.2rem}
 .vd-rel{display:flex;flex-wrap:wrap;gap:1.6rem}.vd-rel a{flex:0 1 calc(var(--r)*11rem);text-decoration:none}.vd-rel img{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.16);border-radius:8px;transition:border-color .3s}.vd-rel a:hover img{border-color:rgba(255,255,255,.5)}.vd-rel b{display:block;margin-top:.6rem;font:800 1.05rem/1.35 var(--ui);color:#f3f2ea}.vd-rel span{font-size:.88rem}
 @media(max-width:1000px){.vd-grid{--h:10rem}}
-@media(max-width:699.98px){.vd-grid{--h:12rem}.vd-grid.mixed{--h:17rem}.vd-tech ul{gap:0 1.5rem}}
+@media(max-width:699.98px){.vd-grid{--h:12rem}.vd-grid.mixed{--h:17rem}}
 
 @media(prefers-reduced-motion:reduce){.vp,.vp *,.vd *{transition:none!important}.vp.wait::after{animation-duration:2.4s}}

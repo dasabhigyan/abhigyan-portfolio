@@ -1,7 +1,7 @@
 // Local preview: node tools/serve.mjs [port]   ->  http://localhost:8765
 // Serves the site (with byte ranges, so videos can seek) and runs /api/inquiry with the settings in .env.local.
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,7 +26,7 @@ createServer((req, res) => {
   // never hand out settings, Git data or server code
   if (!(file + sep).startsWith(root + sep) || /(^|[\\/])\./.test(path) || path.startsWith('/api')) return res.writeHead(404).end('Not found');
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
-  if (!existsSync(file)) return res.writeHead(404).end('Not found');
+  if (!existsSync(file)) return res.writeHead(404, { 'content-type': TYPES['.html'] }).end(readFileSync(join(root, '404.html')));
   const size = statSync(file).size, head = { 'content-type': TYPES[extname(file)] || 'application/octet-stream', 'accept-ranges': 'bytes', 'cache-control': 'no-store' };
   const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || ''), start = range ? +range[1] : 0, end = range && range[2] ? Math.min(+range[2], size - 1) : size - 1;
   if (range && start >= size) return res.writeHead(416, { 'content-range': `bytes */${size}` }).end();

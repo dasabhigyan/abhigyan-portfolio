@@ -30,7 +30,7 @@ html.iq-open{overflow:hidden}html.iq-open.iq-bar-w{scrollbar-gutter:stable}.iq [
 .iq-f textarea{resize:none;min-height:8.5rem;max-height:40vh;field-sizing:content}.iq-f ::placeholder{color:rgba(255,255,255,.56);opacity:1}
 .iq-f select{appearance:none;padding-right:1.4rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.500 5 5 5-5' fill='none' stroke='%23e8cfa8' stroke-width='1.500'/%3E%3C/svg%3E") right .15rem center/.75rem no-repeat;cursor:pointer;text-overflow:ellipsis}.iq-f option{background:#1f2321;color:#f3f2ea}
 .iq-f :is(input,textarea,select):focus{outline:none;border-color:#e8cfa8;box-shadow:0 1px 0 #e8cfa8}
-.iq-f [aria-invalid]{border-color:#f0a08c}.iq-err{margin:.5rem 0 0;font:700 .86rem/1.45 var(--ui);color:#f0a08c}
+.iq-f [aria-invalid],.iq-f [aria-invalid]:is(input,textarea,select):focus{border-color:#f0a08c;box-shadow:none}.iq-err{margin:.5rem 0 0;font:700 .86rem/1.45 var(--ui);color:#f0a08c}
 .iq-hp{position:absolute;left:-200vw;width:1px;height:1px;overflow:hidden}
 /* review */
 .iq-sum{margin:0;border-top:1px solid rgba(255,255,255,.14)}.iq-sum div{display:grid;grid-template-columns:8.5rem 1fr auto;gap:0 1rem;padding:.62rem 0;border-bottom:1px solid rgba(255,255,255,.14)}

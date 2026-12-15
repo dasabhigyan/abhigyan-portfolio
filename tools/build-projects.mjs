@@ -281,4 +281,16 @@ writeFileSync(resolve(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8
   <url><loc>${SITE}/</loc></url>
 ${each(urls, (u) => `  <url><loc>${SITE}${u}</loc></url>\n`)}</urlset>
 `);
+// the page for addresses that do not exist (Vercel serves /404.html by itself)
+writeFileSync(resolve(root, '404.html'), page({
+  from: 'tools/build-projects.mjs', url: `${SITE}/`, title: 'Page not found | Abhigyan Das', description: 'This page does not exist.', summary: 'This page does not exist.',
+  image: `${SITE}/assets/images/share-card.jpg`, imageAlt: 'Abhigyan Das', head: '\n<meta name="robots" content="noindex">', back: ['/', 'Home', 'Back to the homepage'],
+  main: `  <header class="cs-hero">
+    <p class="sv-label">404</p>
+    <h1>Page not found.</h1>
+    <p class="cs-sum">This address doesn’t lead anywhere. It may have moved, or the link may have a typo.</p>
+    <div class="cs-hrow"></div>
+    <div class="pj-act"><a class="btn btn--main" href="/">Go to Homepage</a><a class="btn" href="/#projects">See Projects</a></div>
+  </header>`,
+}).replace(/<link rel="canonical".*\n/, ''));
 console.log(`Built ${urls.join(', ')}`);

@@ -116,3 +116,14 @@ Hero redesign (frame, "+" corners, "Abhigyan Das" headline, extra lights) → `b
 - **Addresses:** existing ids are unchanged. `#development`, `#video-editing`, `#works`, `#about` and `#home` are also accepted (the last two open the top). A link click adds one history entry; scrolling adds none. The scroll position is stored on leaving and corrected on return.
 - **Spacing:** only Contact's top padding changed, `clamp(6rem,18vh,12rem)` to `clamp(5rem,12vh,8rem)`.
 - **Rollback:** restore `index.html` and `docs` from `backups/v43-pre-navigation/`.
+
+## Interface refinement (approved)
+- **One column:** `.serv` and `.contact` share `--pad`, the same 86rem column as the case study pages. Works stays full width on purpose: it is a sideways stage.
+- **Labels:** text that carries information is at least 11px, except the hero status on phones (kept, so it fits one line) and the address bar drawn on the Planora picture.
+- **Résumé:** `--b` starts the list's fade below the View and Download buttons on short screens.
+- **Hero:** the description is heavier with a tighter shadow; nothing in the hero moved.
+- **Works pictures** grow with the window from about 1760px. **Contact heading** stays on one line on phones.
+- **Case studies:** eight facts sit in two rows of four. **Video cards:** links end on one line.
+- **404.html** is made by `tools/build-projects.mjs`; the local preview serves it too.
+- **Known limit:** the videos are 640x360 and 720x406, so their posters look soft when shown large.
+- **Rollback:** restore `index.html`, `tools`, `work`, `docs` and `assets/css` from `backups/v44-pre-polish/`, then remove `404.html`.

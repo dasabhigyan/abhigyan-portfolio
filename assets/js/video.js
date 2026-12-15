@@ -124,18 +124,8 @@ function player(box) {
     e.preventDefault(); wake(); f();
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && v) v.pause(); });
-  box.startAt = start;
 }
 $$('[data-vp]').forEach(player);
-
-// "See it in the work": play from that moment
-$$('[data-at]').forEach((b) => b.addEventListener('click', () => {
-  const [slug, at] = b.dataset.at.split('@'), box = $(`[data-vp="${slug}"]`), r = box.getBoundingClientRect();
-  if (r.top < 0 || r.bottom > innerHeight) box.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
-  const begin = () => box.startAt(+at);
-  // wait until the player is on screen, or it would pause itself straight away
-  const o = new IntersectionObserver((n) => { if (n[n.length - 1].isIntersecting) { o.disconnect(); begin(); } }, { threshold: 0.3 }); o.observe(box);
-}));
 
 // Filters (present only with enough videos): cards fade, then glide to their new places
 const grid = $('.vd-grid'), keys = $$('.vd-filter button'); let turn = 0;
