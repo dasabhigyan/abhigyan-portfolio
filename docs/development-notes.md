@@ -60,3 +60,20 @@ Hero redesign (frame, "+" corners, "Abhigyan Das" headline, extra lights) → `b
 - "Explore My Work" scrolls to where the first Works column has finished sliding in, not to the section's start, which is empty.
 - The name is the headline (`.h-title`); the three-part tagline below it is `.h-tag`.
 - If the headline changes, also update the page title, the Open Graph tags and `assets/images/share-card.jpg`.
+
+## Services section
+
+- `#services` sits between Works and Contact. It is a normal (unpinned) block in the Works style, so the pinned Hero, Résumé and Works scroll is unaffected.
+- Abhigyan confirmed that he offers all 24 listed services. If one is removed from the folded list, correct its "3 more" text.
+- Tools & Technologies and the "Discuss a Project" button on each card were removed (`backups/index.v35-pre-services-trim.html`). The one Contact button is "Let's Discuss Your Project". The five How I Work steps are worded to fit all four services.
+- The "View Related Work" links and the script that moved Works to a column (`showCol`) were also removed (`backups/index.v37-pre-related-links.html`).
+- Every `#contact` link resets the email link; with `data-ask=""` it sets the subject "Project inquiry".
+
+## Projects section and case studies (approved and live)
+- **Source of truth:** `data/projects.mjs` (types are documented at the top). `node tools/build-projects.mjs` writes the `#projects` section of `index.html` (only between its two markers), `work/<slug>/index.html` and `sitemap.xml`. Never edit those by hand. The generator stops on bad slugs, categories, statuses, missing images, or a link to a private repository.
+- **Add a project:** put `<file>.webp` and a half-width `<file>-sm.webp` in `assets/projects/<slug>/`, add an object to the data, run the generator. Any field left out hides its section.
+- **Filters** appear at 4 or more projects (`FILTERS_FROM`); then every project is a card. Previous/Next appear from 2 projects.
+- **Shared by all case studies:** `assets/css/case.css`, `assets/js/case.js` (the pages link them with a content hash, so rerun the generator after editing them).
+- **Discuss a Similar Project** opens `/?project=<slug>#contact`; the contact script only accepts projects present on the page.
+- **Planora:** role, problem, solution, challenges, results, lessons, future and duration are left out, so those sections are hidden. Add the field to the data to show one. Screenshots are the live app with sample tasks.
+- **Rollback:** `backups/index.v34-pre-projects-system.html`, `development-notes.v34-…`, `sitemap.v34-…`; then remove `data/`, `tools/`, `work/`, `assets/css/`, `assets/js/`, `assets/projects/` and the last block of `.vercelignore`.

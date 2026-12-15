@@ -196,6 +196,71 @@ a.w-row{text-decoration:none}.w-list li+li>a.w-row{border-top:0}
 #fade{position:fixed;inset:0;z-index:0;pointer-events:none;background:#1f2321;opacity:0}
 main{position:relative;z-index:1}
 
+/* services: same dark surface, hairlines and type as the Works columns it follows */
+.serv{position:relative;background:#1f2321;--pad:clamp(1.5rem,6.5vw,5rem);padding:clamp(3.5rem,9vh,5.5rem) var(--pad) clamp(2.5rem,6vh,4rem);border-top:1px solid rgba(255,255,255,.12);font-family:var(--ui)}
+.sv-label{font:500 clamp(1.5rem,2.2vw,2.1rem)/1 var(--cormo);color:#fff;margin-bottom:1.1rem}
+.sv-head h2{font-size:clamp(2.6rem,5.4vw,4.6rem);color:#f3f2ea}
+.sv-intro{font:600 .98rem/1.6 var(--ui);color:rgba(255,255,255,.76);max-width:35rem;margin-top:1.1rem}
+.sv-grid{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(2rem,5vh,3rem);border-top:1px solid rgba(255,255,255,.12)}
+.sv-card{position:relative;padding:1.7rem clamp(1.25rem,3vw,2.8rem) 1.9rem 0;border-bottom:1px solid rgba(255,255,255,.12);cursor:pointer}
+.sv-card:nth-child(even){padding-left:clamp(1.25rem,3vw,2.8rem);padding-right:0;border-left:1px solid rgba(255,255,255,.12)}
+.sv-top{display:flex;justify-content:space-between;align-items:center}
+.sv-card .w-no{overflow:hidden;padding-block:.2rem;transition:color .4s}.sv-card .w-no b{display:block;font-weight:inherit}
+.sv-ic{width:1.65rem;height:1.65rem;fill:none;stroke:#e8cfa8;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;transition:transform .55s var(--ease)}
+.sv-t{font:800 clamp(1.35rem,1.9vw,1.85rem)/1.15 var(--ui);letter-spacing:-.015em;color:#f3f2ea;margin:.75rem 0 .5rem}
+.sv-t button{all:unset;cursor:pointer}.sv-t button::after{content:"";position:absolute;inset:0}
+.sv-t button:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:2px}
+.sv-d{font:600 .94rem/1.55 var(--ui);color:rgba(255,255,255,.76);max-width:27rem}
+.sv-inc{margin-top:1rem;font:700 .86rem/1.4 var(--ui);color:#e9e8df}
+.sv-list{list-style:none;margin:0;padding:0;min-height:0;overflow:hidden}
+.sv-list li{padding:.2rem 0}
+.sv-fold{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .35s,visibility 0s .5s}
+.sv-open .sv-fold{grid-template-rows:1fr;visibility:visible;opacity:1;transition-delay:0s}
+.sv-more{display:inline-flex;align-items:center;gap:.5rem;margin-top:.45rem;font-size:.76rem;color:#e8cfa8}
+.sv-more i{position:relative;width:.62rem;height:.62rem}.sv-more i::before,.sv-more i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .45s var(--ease)}.sv-more i::after{transform:rotate(90deg)}.sv-open .sv-more i::after{transform:none}
+.sv-more span+span,.sv-open .sv-more span{display:none}.sv-open .sv-more span+span{display:inline}
+.sv-link{position:relative;font:700 .82rem/1.5 var(--ui);letter-spacing:.02em;color:#f1efe6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.36);transition:color .3s,border-color .3s}.sv-link::after{content:"";position:absolute;inset:-.7rem -.4rem}
+.sv-link i{display:inline-block;font-style:normal;transition:transform .35s var(--ease)}
+.sv-how,.sv-end{margin-top:clamp(2rem,5vh,3rem)}
+.serv :is(.sv-how,.sv-end) h3{font:500 clamp(1.5rem,2.2vw,2.1rem)/1.1 var(--cormo);letter-spacing:0;color:#fff}
+.sv-how ol{list-style:none;margin:1.3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(255,255,255,.22)}
+.sv-how li{position:relative;padding:1.15rem 1.4rem 0 0}
+.sv-how li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:#EDC38E;box-shadow:0 0 0 4px #1f2321}
+.sv-how h4{font:800 1.02rem/1.3 var(--ui);color:#f3f2ea;margin:.45rem 0 .2rem}
+.sv-how p{font:600 .84rem/1.5 var(--ui);color:rgba(255,255,255,.74)}
+.sv-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 2rem;border-top:1px solid rgba(255,255,255,.12);padding-top:clamp(1.6rem,4vh,2.4rem)}
+.sv-end p{font:600 .94rem/1.55 var(--ui);color:rgba(255,255,255,.76);margin-top:.4rem}
+@media(hover:hover){.sv-card:hover .w-no{color:#e8cfa8}.sv-card:hover .sv-ic{transform:translate(-3px,-2px) rotate(-4deg)}.sv-link:hover{color:#fff;border-color:#e8cfa8}.sv-link:hover i{transform:translate(2px,-2px)}}
+/* wide screens: the list sits beside the text, so opening it moves nothing else in the card */
+@media(min-width:1100px){.sv-card{display:grid;grid-template-columns:1fr 15rem;grid-template-rows:auto auto auto 1fr;column-gap:1.25rem}.sv-top{grid-column:1/-1}.sv-inc{grid-column:2;grid-row:2/5;margin-top:.85rem}
+.sv-head{display:grid;grid-template-columns:1.4fr 1fr;column-gap:3rem;align-items:end}.sv-label{grid-column:1/-1}.sv-intro{margin:0 0 .4rem}}
+/* phones: one column; the lists read as a sentence to stay short */
+@media(max-width:699.98px){.sv-grid{grid-template-columns:1fr}.sv-card,.sv-card:nth-child(even){padding:1.35rem 0 1.5rem;border-left:0}.sv-list li{display:inline-block;padding:0;line-height:1.75}.sv-list li:not(:last-child)::after{content:"·";margin:0 .45rem;color:rgba(255,255,255,.5)}.sv-inc{margin-top:.7rem}
+.sv-how ol{grid-template-columns:1fr;border-top:0;border-left:1px solid rgba(255,255,255,.22);margin-left:4px;gap:.85rem}.sv-how li{display:grid;grid-template-columns:1.9rem 5.2rem 1fr;align-items:baseline;padding:0 0 0 1.2rem}.sv-how li::before{left:-5px;top:.4rem}.sv-how h4{margin:0;font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){.serv *,.serv *::before,.serv *::after{transition:none!important}}
+/* projects (beyond the shared .serv styles above) */
+.pj-feat{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1.8rem clamp(1.8rem,3.5vw,3.5rem);align-items:center;margin-top:clamp(2rem,5vh,3rem)}
+.pj-shot{display:block;text-decoration:none;border:1px solid rgba(255,255,255,.16);border-radius:8px;overflow:hidden;background:#161a18;transition:border-color .4s}.pj-shot img{display:block;width:100%;height:auto}
+.pj-bar{display:flex;align-items:center;gap:.38rem;height:1.9rem;padding:0 .8rem;border-bottom:1px solid rgba(255,255,255,.12)}.pj-bar i{width:.48rem;height:.48rem;border-radius:50%;background:rgba(255,255,255,.2)}.pj-bar b{margin-left:.6rem;font:600 .68rem/1 var(--ui);color:rgba(255,255,255,.6)}
+.pj-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.1rem;font:700 .8rem/1.4 var(--ui);color:rgba(255,255,255,.76)}
+.pj-st{display:inline-flex;align-items:center;gap:.5rem;--st:#8d938e}.pj-st::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--st)}
+[data-st=live]{--st:#5fd07a}[data-st=in-development]{--st:#e6c35c}[data-st=beta]{--st:#7fb2e8}[data-st=experimental]{--st:#b79be8}
+.pj-name{font:800 clamp(2.3rem,3.7vw,3.8rem)/1.04 var(--ui);letter-spacing:-.022em;color:#f3f2ea;margin:.55rem 0 .5rem}
+.pj-sum{font:600 .98rem/1.6 var(--ui);color:rgba(255,255,255,.8);max-width:30rem}
+.pj-high,.pj-tech{list-style:none;margin:0;padding:0;font:700 .88rem/1.5 var(--ui)}
+.pj-high{margin:1rem 0;color:#e9e8df}.pj-high li{position:relative;padding:.16rem 0 .16rem 1.1rem}.pj-high li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:#EDC38E}
+.pj-tech{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;color:#e8cfa8;font-size:.82rem}
+.pj-act{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin-top:1.3rem}.pj-priv{font:700 .8rem/1 var(--ui);color:rgba(255,255,255,.7)}
+.pj-filter{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:2.4rem}
+.pj-filter button{min-height:2.5rem;padding:0;border:0;border-bottom:1px solid transparent;background:none;color:rgba(255,255,255,.66);font:700 .88rem/1 var(--ui);cursor:pointer;transition:color .3s,border-color .3s}.pj-filter button:hover{color:#fff}.pj-filter [aria-pressed=true]{color:#f3f2ea;border-color:#e8cfa8}
+.pj-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem clamp(1.5rem,3vw,2.8rem);margin-top:1.6rem;align-items:start;align-content:start}.pj-card .pj-meta{margin-top:1rem}.pj-card .pj-name{font-size:clamp(1.35rem,1.9vw,1.85rem);margin:.4rem 0}.pj-card .pj-sum{margin-bottom:.7rem}.pj-card[hidden]{display:none}
+@media(hover:hover){.pj-shot:hover{border-color:rgba(255,255,255,.45)}}
+@media(max-width:899.98px){.pj-feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:699.98px){.pj-grid{grid-template-columns:minmax(0,1fr)}.pj-bar{height:1.5rem}.pj-high{margin:.8rem 0}}
+/* a soft fade between this page and the case studies, where the browser supports it */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+
+
 /* work */
 
 .contact__g{display:grid;gap:2.5rem}
@@ -321,6 +386,80 @@ main{position:relative;z-index:1}
   <span class="w-hint" aria-hidden="true">Keep scrolling</span>
 </section>
 
+<!-- Made from data/projects.mjs by tools/build-projects.mjs: edit the data, not this part. -->
+<!-- projects:start -->
+<section class="serv pj" id="projects" aria-labelledby="pj-h">
+  <header class="sv-head">
+    <p class="sv-label">Development</p>
+    <h2 id="pj-h">Beyond Lines of Code.</h2>
+    <p class="sv-intro">A collection of digital products, applications, and experiments built to solve real problems.</p>
+  </header>
+  <article class="pj-feat">
+    <a class="pj-shot" href="work/planora/" tabindex="-1" aria-hidden="true"><span class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><b>planorareminder.vercel.app</b></span><img src="assets/projects/planora/dashboard-sm.webp" srcset="assets/projects/planora/dashboard-sm.webp 900w, assets/projects/planora/dashboard.webp 1800w" sizes="(max-width:899px) 88vw, 54vw" width="1800" height="1125" alt="Planora dashboard with today’s progress, a weekly chart and task counts" loading="lazy" decoding="async"></a>
+    <div class="pj-info">
+      <p class="pj-meta"><span class="w-no" aria-hidden="true">01</span><span>Full Stack</span><span>2026</span><span class="pj-st" data-st="live">Live</span></p>
+      <h3 class="pj-name">Planora</h3>
+      <p class="pj-sum">An application that helps users plan their day and reminds them what they need to do.</p>
+      <ul class="pj-high"><li>Plan a day in half-hour slots</li><li>Reminders, even when the app is closed</li><li>Repeating tasks, projects and tags</li><li>Guest mode, no email needed</li></ul>
+      <ul class="pj-tech" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Supabase</li><li>Tailwind CSS</li><li>Vite</li></ul>
+      <div class="pj-act"><a class="btn btn--main" href="work/planora/" aria-label="Explore the Planora case study">Explore Case Study <i aria-hidden="true">→</i></a><a class="btn" href="https://planorareminder.vercel.app/" target="_blank" rel="noopener" aria-label="Live demo of Planora (new tab)">Live Demo <i aria-hidden="true">↗</i></a><a class="btn" href="https://github.com/subhranilsahu/Planora" target="_blank" rel="noopener" aria-label="Planora on GitHub (new tab)">GitHub <i aria-hidden="true">↗</i></a></div>
+    </div>
+  </article>
+</section>
+<!-- projects:end -->
+
+<section class="serv" id="services" aria-labelledby="sv-h">
+  <header class="sv-head">
+    <p class="sv-label">Services</p>
+    <h2 id="sv-h">What I Bring to the Table.</h2>
+    <p class="sv-intro">Combining technology and creativity to deliver digital experiences, compelling content, and meaningful visual stories.</p>
+  </header>
+  <div class="sv-grid">
+    <article class="sv-card">
+      <div class="sv-top" aria-hidden="true"><span class="w-no"><b>01</b></span><svg class="sv-ic" viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.4 4.5l-2.8 15"/></svg></div>
+      <h3 class="sv-t"><button type="button" aria-expanded="false" aria-controls="sv-web">Web Development</button></h3>
+      <p class="sv-d">Building digital experiences that look good and work even better.</p>
+      <div class="sv-inc">
+        <ul class="sv-list"><li>Portfolio websites</li><li>Business websites</li><li>Landing pages</li></ul>
+        <div class="sv-fold" id="sv-web"><ul class="sv-list"><li>Custom web applications</li><li>Responsive development</li><li>Website optimization</li></ul></div>
+        <span class="sv-more" aria-hidden="true"><i></i><span>3 more</span><span>Show less</span></span>
+      </div>
+    </article>
+    <article class="sv-card">
+      <div class="sv-top" aria-hidden="true"><span class="w-no"><b>02</b></span><svg class="sv-ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10.2 9.2 4.8 2.8-4.8 2.8Z"/></svg></div>
+      <h3 class="sv-t"><button type="button" aria-expanded="false" aria-controls="sv-video">Video Editing &amp; Content Creation</button></h3>
+      <p class="sv-d">Turning raw footage into stories worth watching.</p>
+      <div class="sv-inc">
+        <ul class="sv-list"><li>Instagram Reels and YouTube Shorts</li><li>Long-form video editing</li><li>Cinematic editing</li></ul>
+        <div class="sv-fold" id="sv-video"><ul class="sv-list"><li>Motion graphics</li><li>Promotional videos</li><li>Color grading</li></ul></div>
+        <span class="sv-more" aria-hidden="true"><i></i><span>3 more</span><span>Show less</span></span>
+      </div>
+    </article>
+    <article class="sv-card">
+      <div class="sv-top" aria-hidden="true"><span class="w-no"><b>03</b></span><svg class="sv-ic" viewBox="0 0 24 24"><path d="M4.5 7.5h3L9.2 5h5.6l1.7 2.5h3A1.5 1.5 0 0 1 21 9v8.500a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500V9a1.500 1.500 0 0 1 1.500-1.500Z"/><circle cx="12" cy="13" r="3.400"/></svg></div>
+      <h3 class="sv-t"><button type="button" aria-expanded="false" aria-controls="sv-photo">Photography</button></h3>
+      <p class="sv-d">Capturing moments with purpose, perspective, and personality.</p>
+      <div class="sv-inc">
+        <ul class="sv-list"><li>Portrait photography</li><li>Event photography</li><li>Product photography</li></ul>
+        <div class="sv-fold" id="sv-photo"><ul class="sv-list"><li>Creative photography</li><li>Photo editing and retouching</li><li>Visual storytelling</li></ul></div>
+        <span class="sv-more" aria-hidden="true"><i></i><span>3 more</span><span>Show less</span></span>
+      </div>
+    </article>
+    <article class="sv-card">
+      <div class="sv-top" aria-hidden="true"><span class="w-no"><b>04</b></span><svg class="sv-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.600"/><circle cx="5" cy="5.500" r="1.700"/><circle cx="19" cy="5.500" r="1.700"/><circle cx="5" cy="18.500" r="1.700"/><circle cx="19" cy="18.500" r="1.700"/><path d="m6.300 6.700 3.700 3.500M17.700 6.700 14 10.200M6.300 17.300l3.700-3.500M17.700 17.300 14 13.800"/></svg></div>
+      <h3 class="sv-t"><button type="button" aria-expanded="false" aria-controls="sv-ai">AI Development &amp; Automation</button></h3>
+      <p class="sv-d">Building intelligent solutions for everyday problems.</p>
+      <div class="sv-inc">
+        <ul class="sv-list"><li>AI-powered applications</li><li>Custom AI chatbots</li><li>LLM integrations</li></ul>
+        <div class="sv-fold" id="sv-ai"><ul class="sv-list"><li>Workflow automation</li><li>AI-powered productivity tools</li><li>API integrations</li></ul></div>
+        <span class="sv-more" aria-hidden="true"><i></i><span>3 more</span><span>Show less</span></span>
+      </div>
+    </article>
+  </div>
+  <div class="sv-how"><h3>How I Work</h3><ol><li><span class="w-no">01</span><h4>Discover</h4><p>Learn the goal, the audience, and the idea behind it.</p></li><li><span class="w-no">02</span><h4>Plan</h4><p>Agree on the scope, style, timeline, and deliverables.</p></li><li><span class="w-no">03</span><h4>Create</h4><p>Build, shoot, edit, or automate.</p></li><li><span class="w-no">04</span><h4>Refine</h4><p>Review it together and polish the details.</p></li><li><span class="w-no">05</span><h4>Deliver</h4><p>Hand over the finished work, ready to use or share.</p></li></ol></div>
+  <div class="sv-end"><div><h3>Have something different in mind?</h3><p>I'm always open to exploring new ideas and creative collaborations.</p></div><a class="btn btn--main" href="#contact" data-ask="">Let's Discuss Your Project <i aria-hidden="true">↗</i></a></div>
+</section>
+
 <section class="contact" id="contact" aria-label="Contact">
   <div class="wrap contact__g"><div>
     <h2>Let’s make something.</h2>
@@ -439,7 +578,7 @@ window.__3d=(function(){
       });
     }
     // hero: disappear while scrolling away
-    var hb=document.querySelectorAll(".btn");
+    var hb=document.querySelectorAll(".hero .btn");
     gsap.to(".hero__txt",{opacity:0,y:-60,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom 58%",scrub:true,onUpdate:function(t){hb.forEach(function(b){b.style.pointerEvents=t.progress===1?"none":""})}}}); // faded-out buttons must not catch clicks meant for the Résumé
     gsap.to(".scroll",{opacity:0,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"12% top",scrub:true}});
 
@@ -490,7 +629,7 @@ window.__3d=(function(){
         var c=a.closest(".w-col"),x=c.offsetLeft-(innerWidth-c.offsetWidth)/2,lo=0,hi=1;
         for(var i=0;i<20;i++){q=(lo+hi)/2;if(panE(q)*wd()<x)lo=q;else hi=q}
         st=wtl.scrollTrigger;q/=wtl.duration();
-      }else return;
+      }else{if(lenis&&a.closest(".serv"))lenis.scrollTo(a.getBoundingClientRect().top+scrollY-innerHeight*.45,{immediate:true,force:true});return} // replaces a Works scroll that is still running
       rl.parentNode.scrollTop=wk.scrollLeft=wk.scrollTop=0;
       var to=st.start+(st.end-st.start)*q;if(lenis)lenis.scrollTo(to,{duration:.7});else scrollTo(0,to);
     };
@@ -498,7 +637,16 @@ window.__3d=(function(){
     var rh=rl.offsetHeight;if(document.fonts)document.fonts.ready.then(function(){if(rl.offsetHeight!==rh)ScrollTrigger.refresh(true)}); // late fonts changed the list height
 
     // reveals
-    gsap.utils.toArray(".contact h2").forEach(function(el){
+    gsap.utils.toArray(".sv-card").forEach(function(c,i){
+      var d=innerWidth<700?0:i%2*.09,t={trigger:c,start:"top 90%",once:true};
+      gsap.from(c.children,{y:22,opacity:0,duration:.8,delay:d,stagger:.05,ease:"expo.out",clearProps:"transform,opacity",scrollTrigger:t});
+      gsap.from(c.querySelector(".w-no b"),{yPercent:120,duration:.9,delay:d+.1,ease:"expo.out",clearProps:"transform",scrollTrigger:t});
+    });
+    gsap.utils.toArray(".pj-feat,.pj-grid").forEach(function(c){
+      gsap.from(c.children,{y:24,opacity:0,duration:.9,stagger:.1,ease:"expo.out",clearProps:"transform,opacity",scrollTrigger:{trigger:c,start:"top 86%",once:true}});
+    });
+    gsap.from(".sv-how li",{y:14,opacity:0,duration:.7,stagger:.07,ease:"expo.out",clearProps:"transform,opacity",scrollTrigger:{trigger:".sv-how",start:"top 88%",once:true}});
+    gsap.utils.toArray(".serv .sv-head h2,.contact h2").forEach(function(el){
       gsap.from(el,{y:36,opacity:0,duration:1.1,ease:"expo.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}});
     });
 
@@ -512,7 +660,7 @@ window.__pics=function(){document.querySelectorAll(".w-img img[data-src]").forEa
 if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.length-1].isIntersecting){o.disconnect();__pics()}},{rootMargin:"0px 0px 200% 0px"}).observe(document.getElementById("work"));else __pics();
 // Contact: once the ape is in view it says these lines by itself, a new one about every 3 seconds (longer lines stay longer), and stops when it leaves the screen
 (function(){
-  var a=document.querySelector(".c-anchor"),b=null,t1,t2,n=0,lines=["Let's make something!","Hi! This is Abhigyan","Let's make something remarkable.","How are you?","Let's make something worth watching.","I am open to work","Let's make something a little crazy.","Let's make something that matters.","Mail me!","Let's make something unexpected.","Let's make something unforgettable.","Let's make something the internet remembers."];
+  var a=document.querySelector(".c-anchor"),b=null,t1,t2,n=0,ask="",lines=["Let's make something!","Hi! This is Abhigyan","Let's make something remarkable.","How are you?","Let's make something worth watching.","I am open to work","Let's make something a little crazy.","Let's make something that matters.","Mail me!","Let's make something unexpected.","Let's make something unforgettable.","Let's make something the internet remembers."];
   function bubble(text,box){
     var s=document.createElement("div");s.className="c-say";s.setAttribute("aria-hidden","true");
     text.split(" ").forEach(function(w,i,l){var e=document.createElement("b");e.textContent=w+(i<l.length-1?" ":"");e.style.animationDelay=(.15+i*.14)+"s";s.appendChild(e)});
@@ -522,12 +670,42 @@ if(window.IntersectionObserver)new IntersectionObserver(function(n,o){if(n[n.len
   function hide(){if(b){fade(b);b=null}}
   function say(){
     if(document.hidden){t2=setTimeout(say,3000);return}
-    var l=lines[n++%lines.length],d=2650+Math.max(0,l.split(" ").length-4)*350;
+    var l=ask||lines[n++%lines.length],d=2650+Math.max(0,l.split(" ").length-4)*350;
     t2=setTimeout(say,d+350);if(b)b.remove();b=bubble(l,a);
-    clearTimeout(t1);t1=setTimeout(hide,d);
+    ask="";clearTimeout(t1);t1=setTimeout(hide,d);
   }
   function stop(){clearTimeout(t1);clearTimeout(t2);t2=0;n=0;hide()}
   if(window.IntersectionObserver)new IntersectionObserver(function(e){if(e[e.length-1].intersectionRatio>=.6){if(!t2)t2=setTimeout(say,500)}else stop()},{threshold:[0,.6]}).observe(a);
+  // Services: a card opens and closes. A link to Contact resets the email link, or gives it a subject if it has data-ask
+  document.querySelectorAll(".sv-t button").forEach(function(t){t.addEventListener("click",function(){var o=t.getAttribute("aria-expanded")!=="true";t.setAttribute("aria-expanded",o);t.closest(".sv-card").classList.toggle("sv-open",o)})});
+  var mail=document.querySelector('.contact a[href^="mailto:"]'),to=mail.href;
+  document.querySelectorAll('a[href="#contact"]').forEach(function(l){l.addEventListener("click",function(){
+    about(l.dataset.ask);
+  })});
+  function about(s,note){
+    ask=s?s+"? Mail me!":"";
+    mail.href=s==null?to:to+"?subject="+encodeURIComponent(s?"Project inquiry: "+s:"Project inquiry")+(s?"&body="+encodeURIComponent("Hi Abhigyan,\n\nI'd like to discuss a project.\n"+note+"\n\n"):"");
+  }
+  // "Discuss a Similar Project" on a case study page opens /?project=<slug>#contact; only projects on this page count
+  var from=new URLSearchParams(location.search).get("project"),pl=from&&[].filter.call(document.querySelectorAll(".pj .pj-act a"),function(x){return x.getAttribute("href")==="work/"+from+"/"})[0];
+  if(pl){var nm=pl.closest("article").querySelector(".pj-name").textContent;about("Something like "+nm,"Similar to: "+nm)}
+  // Projects: category buttons (made only when there are enough projects). Cards fade, then glide to their new places.
+  var grid=document.querySelector(".pj-grid"),fb=document.querySelectorAll(".pj-filter button"),calm=matchMedia("(prefers-reduced-motion: reduce)").matches,turn=0;
+  fb.forEach(function(x){x.addEventListener("click",function(){
+    var f=x.dataset.f,my=++turn,all=[].slice.call(grid.children),fits=function(c){return !f||c.dataset.cat.split(" ").indexOf(f)>=0};
+    fb.forEach(function(y){y.setAttribute("aria-pressed",y===x)});
+    grid.style.minHeight=grid.offsetHeight+"px"; // the page keeps its length, so nothing below jumps
+    var at=all.map(function(c){return c.hidden?null:c.getBoundingClientRect()});
+    if(!calm)all.forEach(function(c){if(!c.hidden&&!fits(c))c.animate([{opacity:1},{opacity:0}],{duration:160,fill:"forwards"})});
+    setTimeout(function(){
+      if(my!==turn)return;
+      all.forEach(function(c){c.getAnimations().forEach(function(n){n.cancel()});c.hidden=!fits(c)});
+      if(!calm)all.forEach(function(c,i){
+        if(c.hidden)return;var n=c.getBoundingClientRect(),o=at[i];
+        c.animate(o?[{transform:"translate("+(o.left-n.left)+"px,"+(o.top-n.top)+"px)"},{transform:"none"}]:[{opacity:0},{opacity:1}],{duration:450,easing:"cubic-bezier(.16,1,.3,1)"});
+      });
+    },calm?0:170);
+  })});
   // Hero: if the visitor has not scrolled 4 seconds after the ape appears, it says this once; scrolling cancels or hides it
   var gl=document.getElementById("gl"),wait=0,tip=null,iv=setInterval(function(){
     if(document.hidden||!gl.dataset.lod||++wait<16)return;
