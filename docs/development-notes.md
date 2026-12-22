@@ -138,3 +138,10 @@ Hero redesign (frame, "+" corners, "Abhigyan Das" headline, extra lights) → `b
 - Navigation script: turning a touch device returns to the same place in the same section, also when a dialog was open.
 - Case studies: screenshots share one height on phones.
 - Rollback: copy `backups/v46-pre-mobile/` back over the project, then run `node tools/build-projects.mjs`.
+
+## CodeHub logo in the header (approved)
+- `assets/images/codehub-logo.webp` (238 x 72, 5 KB): the logo with the black around it removed; the black letters in the orange box are kept.
+- `index.html`: a link before the GitHub icon (`.nav .ch`), in the same dark pill, 20px tall, opening https://codehub-xi.vercel.app/ in a new tab, tooltip "Explore CodeHub".
+- Below 420px wide the header has no room, so the same link sits at the top of the menu instead (`.n-menu .n-ch`).
+- Only the homepage header; the case study pages are unchanged.
+- Rollback: copy `backups/v47-pre-codehub/index.html` back and delete the logo file.
