@@ -139,9 +139,9 @@ Hero redesign (frame, "+" corners, "Abhigyan Das" headline, extra lights) → `b
 - Case studies: screenshots share one height on phones.
 - Rollback: copy `backups/v46-pre-mobile/` back over the project, then run `node tools/build-projects.mjs`.
 
-## CodeHub logo in the header (round CH logo, approved)
-- `assets/images/codehub-icon.webp` (128 x 128): the round CH logo, with a grey smudge near its top cleaned to black. It replaced the long "Codehub" logo.
+## CodeHub logo in the header (green code logo, approved)
+- `assets/images/codehub-mark.webp` (128 x 128): the round green `</>` logo. It replaced the black "CH" logo. Use a new file name when the logo changes, so browsers do not show a saved old one.
 - `index.html`: a link before the GitHub icon (`.nav .ch`), same size and shape, opening https://codehub-xi.vercel.app/ in a new tab, tooltip "Explore CodeHub".
 - Below 360px wide the header has no room, so the same link sits at the top of the menu instead (`.n-menu .n-ch`).
 - Only the homepage header; the case study pages are unchanged.
-- Rollback to the long logo: `backups/v48-pre-ch-logo/`.
+- Rollback: the CH logo is in `backups/v49-pre-green-logo/`, the long logo in `backups/v48-pre-ch-logo/`.
